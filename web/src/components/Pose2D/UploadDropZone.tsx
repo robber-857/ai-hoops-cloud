@@ -317,11 +317,11 @@ export default function UploadDropzone({
         </div>
       </section>
 
-      <section className="analysis-surface rounded-[28px] border border-white/10 p-4 sm:p-5">
+      <section className="analysis-surface flex flex-col rounded-[28px] border border-white/10 p-4 sm:p-5">
         <div
           {...getRootProps()}
           className={[
-            'group relative min-h-[420px] cursor-pointer overflow-hidden rounded-[26px] border border-dashed p-5 transition-all duration-300 sm:p-6',
+            'group relative flex min-h-[420px] flex-1 cursor-pointer flex-col justify-center overflow-hidden rounded-[26px] border border-dashed p-5 transition-all duration-300 sm:p-6',
             'border-white/14 bg-white/[0.03] hover:border-white/24 hover:bg-white/[0.05]',
             isDragActive ? 'border-sky-300/40 bg-sky-300/10' : '',
             uploading || uploadDisabled ? 'pointer-events-none opacity-60' : '',
@@ -335,9 +335,7 @@ export default function UploadDropzone({
             </div>
           </div>
 
-          <div className="relative flex h-full flex-col justify-between">
-            <div />
-
+          <div className="flex flex-col">
             <div className="mx-auto flex max-w-xl flex-col items-center text-center">
               <div
                 className={[
