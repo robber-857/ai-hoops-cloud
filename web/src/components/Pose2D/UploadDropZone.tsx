@@ -317,7 +317,7 @@ export default function UploadDropzone({
         </div>
       </section>
 
-      <section className="analysis-surface flex flex-col rounded-[28px] border border-white/10 p-4 sm:p-5">
+      <section className={`analysis-surface flex flex-col rounded-[28px] border border-white/10 p-4 sm:p-5 ${analysisType === "training" ? "order-first xl:order-none" : ""}`}>
         <div
           {...getRootProps()}
           className={[
