@@ -84,7 +84,10 @@ export default function MovementAnalysisWorkspace({ mode }: { mode: Mode }) {
     ? "This coach task does not have a movement for this analysis type."
     : null);
   const manualSelection = selection?.search === search ? selection.code : null;
-  const selectedCode = assignmentId ? (taskIsValid ? task?.template_code ?? null : null) : manualSelection ?? linkedCode;
+  const defaultCode = templates[0]?.templateId ?? null;
+  const selectedCode = assignmentId
+    ? (taskIsValid ? task?.template_code ?? null : null)
+    : manualSelection ?? linkedCode ?? defaultCode;
   const selectedTemplate = templates.find((template) => template.templateId === selectedCode);
   const selectedItem = catalog?.items.find((item) => item.template.templateId === selectedCode) ?? null;
   const selectedVersion = selectedItem?.remoteVersion?.version;
@@ -143,6 +146,7 @@ export default function MovementAnalysisWorkspace({ mode }: { mode: Mode }) {
             selectionDisabled={uploading}
             loading={!catalog || taskLoading}
             error={pickerError}
+            uploadBlockedReason={uploadDisabled ? disabledReason : null}
             onSelect={select}
           />
           <div id="movement-video-upload" tabIndex={-1} className="scroll-mt-6">
