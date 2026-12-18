@@ -1,5 +1,6 @@
 import os
 import unittest
+from decimal import Decimal
 from uuid import uuid4
 from concurrent.futures import ThreadPoolExecutor
 from fastapi import HTTPException
@@ -140,7 +141,7 @@ class CampLessonTests(unittest.TestCase):
     def tearDown(self):
         self.db.close()
 
-    def make_plan(self, personal=False, publish=True):
+    def make_plan(self, personal=False, publish=True, items=None):
         p = self.plans.create(
             self.coach,
             self.klass.public_id,
@@ -149,7 +150,7 @@ class CampLessonTests(unittest.TestCase):
                 title="Lesson source",
                 planned_on="2026-10-06",
                 student_public_id=self.student.public_id if personal else None,
-                items=[
+                items=items or [
                     dict(name="Warmup", duration_minutes=10),
                     dict(name="Basketball", duration_minutes=20),
                 ],
@@ -183,19 +184,68 @@ class CampLessonTests(unittest.TestCase):
             expected_version=row.version,
         )
 
-    def test_initial_unknown_snapshot_and_personal_roster(self):
+    def test_planned_minutes_prefill_without_confirming_attendance(self):
         row = self.create()
         self.assertEqual(len(row.roster), 2)
-        self.assertTrue(all(i.actual_minutes is None for i in row.items))
+        self.assertEqual([i.actual_minutes for i in row.items], [10, 20])
+        summary = self.service.list(self.coach, self.klass.public_id).items[0]
+        self.assertEqual(summary.missing_minutes_count, 0)
         self.assertTrue(all(p.status == "unconfirmed" for p in row.participants))
+        self.assertTrue(all(i.minutes is None for p in row.participants for i in p.items))
         self.assertEqual(row.source_plan["items"][0]["duration_minutes"], 10)
         personal = self.create(self.make_plan(personal=True))
+        self.assertEqual([i.actual_minutes for i in personal.items], [10, 20])
         self.assertEqual(len(personal.roster), 1)
         self.assertEqual(
             personal.roster[0]["student_public_id"], str(self.student.public_id)
         )
         with self.assertRaises(HTTPException):
             self.create(self.make_plan(publish=False))
+
+    def test_defaults_are_per_activity_and_never_reapplied_on_save_or_retry(self):
+        plan = self.make_plan(
+            items=[
+                dict(name="Squat Jump", sets=2, duration_minutes=1.5),
+                dict(name="Recovery"),
+                dict(name="Squat Jump", duration_minutes=3),
+            ]
+        )
+        request = uuid4()
+        row = self.create(plan, request)
+        self.assertEqual([i.actual_minutes for i in row.items], [Decimal("1.5"), None, 3])
+        summary = self.service.list(self.coach, self.klass.public_id).items[0]
+        self.assertEqual(summary.missing_minutes_count, 1)
+        data = self.update_payload(row).model_dump(mode="json")
+        for item, value in zip(data["items"], ("0", "2.25", None)):
+            item["actual_minutes"] = value
+        self.service.update(
+            self.coach, self.klass.public_id, row.public_id, LessonUpdate(**data)
+        )
+        self.db.expire_all()
+        for saved in (
+            self.service.get(self.coach, self.klass.public_id, row.public_id),
+            self.create(plan, request),
+        ):
+            self.assertEqual(
+                [i.actual_minutes for i in saved.items], [0, Decimal("2.25"), None]
+            )
+            self.assertEqual(
+                [i["duration_minutes"] for i in saved.source_plan["items"]], [1.5, None, 3]
+            )
+
+    def test_plan_defaults_respect_lesson_precision_and_total_limit(self):
+        plan = self.make_plan(
+            items=[
+                dict(name="Warmup", duration_minutes=2.345),
+                dict(name="Over limit", duration_minutes=1440),
+                dict(name="Too short", duration_minutes=0.001),
+                dict(name="Cooldown", duration_minutes=5),
+            ]
+        )
+        row = self.create(plan)
+        self.assertEqual(
+            [i.actual_minutes for i in row.items], [Decimal("2.35"), None, None, 5]
+        )
 
     def test_current_names_do_not_rewrite_saved_roster(self):
         from copy import deepcopy
@@ -237,7 +287,8 @@ class CampLessonTests(unittest.TestCase):
         restored = self.service.get(self.coach, self.klass.public_id, row.public_id)
         self.assertEqual(restored.participants[0].status, "present")
         old = self.service.revision(self.coach, self.klass.public_id, row.public_id, 1)
-        self.assertIsNone(old.items[0].actual_minutes)
+        self.assertEqual([i.actual_minutes for i in restored.items], [12, 18])
+        self.assertEqual([i.actual_minutes for i in old.items], [10, 20])
         restore = self.update_payload(old).model_copy(
             update={"expected_version": saved.version}
         )
