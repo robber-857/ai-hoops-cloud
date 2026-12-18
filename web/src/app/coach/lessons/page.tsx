@@ -143,7 +143,7 @@ export default function CoachLessonsPage() {
       setDirty(false);
       requestId.current = null;
       setNotice(
-        t("Session started. Add the actual training minutes, then confirm attendance below."),
+        t("Session started. Review the actual minutes, then confirm attendance below."),
       );
       setReload((v) => v + 1);
     } catch (e) {

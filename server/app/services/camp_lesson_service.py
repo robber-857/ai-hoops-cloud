@@ -1,4 +1,4 @@
-from app.services.display_names import staff_display_name
+from decimal import Decimal, ROUND_HALF_UP
 from uuid import uuid4
 from fastapi import HTTPException
 from sqlalchemy import select
@@ -10,6 +10,7 @@ from app.models.camp_class import CampClass
 from app.models.class_member import ClassMember
 from app.models.user import User
 from app.schemas.camp_lesson import (
+    MAX_LESSON_MINUTES,
     LessonContent,
     LessonRead,
     LessonsRead,
@@ -18,6 +19,33 @@ from app.schemas.camp_lesson import (
     LessonHistoryEntry,
 )
 from app.services.camp_plan_service import CampPlanService
+from app.services.display_names import staff_display_name
+
+
+def _initial_lesson_items(plan: CampPlan) -> list[dict]:
+    # Plans allow finer precision and have no total limit. Leave incompatible
+    # durations for the coach to fill in instead of blocking lesson creation.
+    remaining = Decimal(MAX_LESSON_MINUTES)
+    items = []
+    for activity in plan.items:
+        planned = activity.get("duration_minutes")
+        actual = None
+        if planned is not None:
+            minutes = Decimal(str(planned)).quantize(
+                Decimal("0.01"), rounding=ROUND_HALF_UP
+            )
+            if 0 < minutes <= remaining:
+                actual = format(minutes.normalize(), "f")
+                remaining -= minutes
+        items.append(
+            dict(
+                item_id=str(uuid4()),
+                name=activity["name"],
+                actual_minutes=actual,
+                notes=activity.get("instructions"),
+            )
+        )
+    return items
 
 
 class CampLessonService:
@@ -123,15 +151,7 @@ class CampLessonService:
             dict(student_public_id=str(s.public_id), name=staff_display_name(s))
             for s in students
         ]
-        items = [
-            dict(
-                item_id=str(uuid4()),
-                name=i["name"],
-                actual_minutes=None,
-                notes=i.get("instructions"),
-            )
-            for i in plan.items
-        ]
+        items = _initial_lesson_items(plan)
         participants = [
             dict(
                 student_public_id=s["student_public_id"],

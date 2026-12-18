@@ -161,12 +161,20 @@ test.describe("simplified training and food nutrition with real dedicated APIs",
     let editor = section(page, "Today’s training");
     const title = `UI Training ${seed.namespace}`;
     await editor.getByLabel("Lesson title", { exact: true }).fill(title);
-    await expect(editor.getByLabel("Actual minutes", { exact: true })).toHaveCount(2);
+    const actualMinutes = editor.getByLabel("Actual minutes", { exact: true });
+    const markAll = editor.getByRole("button", { name: "Mark all unconfirmed present", exact: true });
+    await expect(actualMinutes).toHaveCount(2);
+    await expect(actualMinutes.first()).toHaveValue("10");
+    await expect(actualMinutes.last()).toHaveValue("20");
+    await expect(markAll).toBeEnabled();
+    await actualMinutes.first().clear();
+    await expect(markAll).toBeDisabled();
+    await actualMinutes.first().fill("12");
+    await expect(markAll).toBeEnabled();
     const names = ["UI warm-up", "UI basketball game"];
     const codes = ["warmup", "basketball_game"];
     for (let index = 0; index < 2; index++) {
       await editor.getByLabel(`Activity ${index + 1}`, { exact: true }).fill(names[index]);
-      await editor.getByLabel("Actual minutes", { exact: true }).nth(index).fill(index === 0 ? "10" : "20");
       await editor.getByText("Activity notes & energy estimate (optional)", { exact: true }).nth(index).click();
       await editor.getByRole("combobox", { name: `Activity standard for activity ${index + 1}`, exact: true }).selectOption(codes[index]);
       await expect(editor.getByLabel(`Activity ${index + 1}`, { exact: true })).toHaveValue(names[index]);
@@ -181,6 +189,8 @@ test.describe("simplified training and food nutrition with real dedicated APIs",
     await expect(section(page, "3. Publish to students").getByRole("button", { name: "Save draft before publishing", exact: true })).toBeDisabled();
     const firstSave = await saveLesson(page, lesson);
     lesson = firstSave.lesson;
+    expect(lesson.items.map(i => i.actual_minutes)).toEqual(["12", "20"]);
+    expect(lesson.source_plan.items.map(i => i.duration_minutes)).toEqual([10, 20]);
     expect(lesson.items.map(i => [i.activity_code, i.intensity])).toEqual([["warmup", "low"], ["basketball_game", "high"]]);
     const first = await publish(page, lesson, firstSave.preview);
     const original = first.reports.find(r => r.attendance === "partial")!;

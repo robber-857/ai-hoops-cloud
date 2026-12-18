@@ -306,7 +306,7 @@ export function LessonEditor({
           <section id="session-activities" className="scroll-mt-28">
             <h3 className="text-xl font-semibold">{t("1. What did you train?")}</h3>
             <p className="mt-2 text-sm text-white/75">
-              {t("Enter active minutes for each activity, excluding breaks. Use 0 for activities you skipped.")}
+              {t("New sessions use planned minutes by default. Adjust the times to reflect active training only, excluding breaks. Enter 0 for skipped activities.")}
             </p>
             {activitiesLoading && (
               <p role="status" className="mt-3 text-sm">

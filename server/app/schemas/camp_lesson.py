@@ -4,7 +4,10 @@ from decimal import Decimal
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-Minutes = Annotated[Decimal, Field(ge=0, le=1440, max_digits=6, decimal_places=2)]
+MAX_LESSON_MINUTES = 1440
+Minutes = Annotated[
+    Decimal, Field(ge=0, le=MAX_LESSON_MINUTES, max_digits=6, decimal_places=2)
+]
 
 
 class LessonItem(BaseModel):
@@ -50,8 +53,8 @@ class LessonContent(BaseModel):
         if len(set(people)) != len(people):
             raise ValueError("Players must be unique.")
         actual = {i.item_id: i.actual_minutes for i in self.items}
-        if sum(v or 0 for v in actual.values()) > 1440:
-            raise ValueError("Total actual minutes cannot exceed 1440.")
+        if sum(v or 0 for v in actual.values()) > MAX_LESSON_MINUTES:
+            raise ValueError(f"Total actual minutes cannot exceed {MAX_LESSON_MINUTES}.")
         for person in self.participants:
             values = {i.item_id: i.minutes for i in person.items}
             if len(values) != len(person.items) or set(values) != set(item_ids):
