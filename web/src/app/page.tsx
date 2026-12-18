@@ -1,9 +1,9 @@
 import AcademyLanding from "./AcademyLanding";
 
 export const metadata = {
-  title: "Apex Sport AI | Basketball learning & development",
+  title: "In Focus · Apex Sport AI — Basketball training",
   description:
-    "A basketball training platform for academies. Organise classes, analyse training videos and follow player development.",
+    "Film a drill, review movement with AI and take your coach’s feedback back to the court with Apex Sport AI.",
 };
 
 export default function Home() {

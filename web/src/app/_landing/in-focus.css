@@ -1,0 +1,1773 @@
+@font-face {
+  font-family: ApexBig;
+  src: url(/in-focus/big.woff2) format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: ApexInter;
+  src: url(/in-focus/inter.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.apex-focus * {
+  box-sizing: border-box;
+}
+.apex-focus {
+  --ink: #11110f;
+  --clay: #ff5719;
+  --white: #f7f6ef;
+  --paper: #eeece3;
+  --pad: 4.5vw;
+  --l: 7.3vw;
+  --fh: 9vh;
+  --head: 11vh;
+  --accent: var(--clay);
+  font:
+    500 clamp(14px, 1.12vw, 21px)/1.52 ApexInter,
+    Arial,
+    "Microsoft YaHei",
+    sans-serif;
+  color: var(--white);
+  background: #0a0a0a;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-width: none;
+}
+html:has(.apex-focus)::-webkit-scrollbar {
+  display: none;
+}
+.apex-focus ::selection {
+  background: #ff743f;
+  color: #141412;
+}
+.apex-focus,
+.apex-focus h1,
+.apex-focus h2,
+.apex-focus h3,
+.apex-focus p {
+  margin: 0;
+}
+.apex-focus {
+  overflow-x: clip;
+}
+.apex-focus button,
+.apex-focus a {
+  font: inherit;
+  color: inherit;
+  background: none;
+  padding: 0;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.apex-focus :focus-visible {
+  outline: 3px solid #5fa4ff;
+  outline-offset: 5px;
+}
+.apex-focus [hidden],
+.apex-focus .defs {
+  display: none !important;
+}
+.apex-focus svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+}
+.apex-focus button,
+.apex-focus a,
+.apex-focus .kicker,
+.apex-focus .micro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.apex-focus header,
+.apex-focus footer {
+  position: fixed;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 40;
+  height: var(--head);
+  padding: 0 var(--pad);
+  font-weight: 560;
+  font-size: clamp(13px, 0.97vw, 18px);
+  letter-spacing: -0.02em;
+  transition: color 0.18s;
+  pointer-events: none;
+}
+.apex-focus header > *:not(nav),
+.apex-focus footer > *,
+.apex-focus nav a {
+  pointer-events: auto;
+}
+.apex-focus header:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -25%;
+  z-index: -1;
+  background: linear-gradient(#08080799, transparent);
+  pointer-events: none;
+}
+.apex-focus.day header {
+  color: var(--ink);
+}
+.apex-focus.day header:before {
+  opacity: 0;
+}
+.apex-focus .brand {
+  gap: 0.21em;
+  font-size: clamp(20px, 1.88vw, 38px);
+  line-height: 1;
+}
+.apex-focus .brand b {
+  font-weight: 950;
+  letter-spacing: -0.075em;
+  transform: skew(-8deg);
+}
+.apex-focus .brand svg {
+  color: var(--clay);
+  width: 1.66em;
+}
+.apex-focus.orange-on .brand svg {
+  color: currentColor;
+}
+.apex-focus .brand span {
+  font-size: 0.41em;
+  letter-spacing: -0.025em;
+  font-weight: 770;
+  align-self: center;
+  margin: 0.23em 0 0 0.32em;
+}
+.apex-focus nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: clamp(20px, 3.05vw, 70px);
+  white-space: nowrap;
+}
+.apex-focus nav a {
+  position: relative;
+  padding: 10px 0;
+}
+.apex-focus nav a:after,
+.apex-focus .roles button:after {
+  content: "";
+  height: 2px;
+  background: var(--accent);
+  position: absolute;
+  bottom: 2px;
+  inset-inline: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s;
+}
+.apex-focus nav a:is([aria-current], :hover):after,
+.apex-focus .roles button[aria-pressed="true"]:after {
+  transform: scaleX(1);
+}
+.apex-focus.orange-on {
+  --accent: var(--ink);
+}
+.apex-focus .utilities,
+.apex-focus .language,
+.apex-focus .login,
+.apex-focus .sound {
+  display: flex;
+  align-items: center;
+}
+.apex-focus .utilities {
+  gap: 2.05vw;
+}
+.apex-focus .language {
+  font-size: 0.92em;
+  gap: 6px;
+  min-height: 42px;
+}
+.apex-focus .language svg {
+  width: 1.38em;
+  height: 1.38em;
+  stroke-width: 1.35;
+}
+.apex-focus .login {
+  gap: 1.3em;
+  min-height: 42px;
+  padding: 0.8em 1.55em;
+  border: 1px solid #ffffff70;
+  border-radius: 50px;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.apex-focus .login svg {
+  width: 1.05em;
+}
+.apex-focus.day .login {
+  border-color: #1118;
+}
+.apex-focus .login:hover,
+.apex-focus .circle:hover {
+  color: #121210;
+  background: var(--white);
+}
+.apex-focus.day .login:hover,
+.apex-focus.day .circle:hover {
+  color: var(--white);
+  background: var(--ink);
+}
+.apex-focus .menu {
+  display: none;
+}
+.apex-focus footer {
+  justify-content: flex-end;
+  top: auto;
+  bottom: 0;
+  height: var(--fh);
+  margin-bottom: 1.35vh;
+}
+.apex-focus .micro,
+.apex-focus .kicker,
+.apex-focus .id,
+.apex-focus .chapters button,
+.apex-focus .ticks {
+  font:
+    600 clamp(10px, 0.74vw, 15px)/1.3 ApexInter,
+    Arial,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+.apex-focus .sound {
+  gap: 14px;
+}
+.apex-focus .sound .micro {
+  font-size: clamp(10px, 0.7vw, 15px);
+}
+.apex-focus .circle {
+  height: clamp(39px, 3.1vw, 60px);
+  aspect-ratio: 1;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+  transition:
+    color 0.22s,
+    background 0.22s;
+  flex-shrink: 0;
+}
+.apex-focus .meter {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 40px;
+}
+.apex-focus .meter i {
+  width: 2px;
+  height: 6px;
+  background: currentColor;
+}
+.apex-focus .meter i:nth-child(2) {
+  height: 14px;
+  animation-delay: -0.24s;
+}
+.apex-focus .meter i:nth-child(3) {
+  height: 9px;
+  animation-delay: -0.37s;
+}
+.apex-focus .meter i:nth-child(4) {
+  height: 18px;
+  animation-delay: -0.64s;
+}
+.apex-focus .meter i:nth-child(5) {
+  height: 11px;
+  animation-delay: -0.56s;
+}
+.apex-focus .sound[aria-pressed="true"] .meter i {
+  animation-name: apexWave;
+  animation-iteration-count: infinite;
+  animation-duration: 0.47s;
+  animation-direction: alternate;
+  animation-timing-function: ease-in-out;
+  background: var(--accent);
+}
+@keyframes apexWave {
+  to {
+    transform: scaleY(0.33);
+  }
+}
+.apex-focus section {
+  position: relative;
+  height: 140vh;
+}
+.apex-focus #analysis {
+  height: 190vh;
+}
+.apex-focus #portal {
+  height: 100vh;
+}
+.apex-focus .screen,
+.apex-focus .visual,
+.apex-focus .grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.apex-focus .screen > * {
+  position: absolute;
+}
+.apex-focus .screen a,
+.apex-focus .screen button,
+.apex-focus .screen input {
+  pointer-events: auto;
+}
+.apex-focus .screen[inert] * {
+  pointer-events: none;
+}
+.apex-focus .visual {
+  z-index: 8;
+}
+.apex-focus .visual canvas,
+.apex-focus .motes,
+.apex-focus .standin,
+.apex-focus .lab-grid,
+.apex-focus .scanline,
+.apex-focus .leader,
+.apex-focus .track,
+.apex-focus .joints,
+.apex-focus .jump > img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.apex-focus .finder {
+  position: fixed;
+  z-index: 10;
+  color: white;
+  inset: 16% 11%;
+  pointer-events: none;
+  opacity: 0;
+  text-shadow: 0 2px 12px #0009;
+}
+.apex-focus .finder .reticle {
+  inset: 0;
+  height: auto;
+  width: auto;
+}
+.apex-focus .finder .reticle i {
+  border-color: #fff;
+}
+.apex-focus .finder > svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(58px, 6vw, 115px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  stroke-width: 0.48;
+  opacity: 0.85;
+}
+.apex-focus .capture,
+.apex-focus .timecode {
+  position: absolute;
+  left: 3.5%;
+  top: 5%;
+  display: flex;
+  gap: 10px;
+  font-size: clamp(10px, 0.82vw, 20px);
+}
+.apex-focus .capture em {
+  font-style: normal;
+}
+.apex-focus .capture b {
+  background: var(--clay);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.apex-focus .timecode {
+  inset: auto 3.5% 5% auto;
+  font-variant-numeric: tabular-nums;
+}
+.apex-focus .grain {
+  z-index: 35;
+  opacity: 0.056;
+  background: url(/in-focus/grain.webp);
+  mix-blend-mode: screen;
+}
+.apex-focus .big,
+.apex-focus .type {
+  font:
+    900 min(9.5vw, 15.5vh)/0.89 ApexBig,
+    Impact,
+    sans-serif;
+  letter-spacing: -0.026em;
+  word-spacing: 0.045em;
+  text-transform: uppercase;
+}
+.apex-focus .big span,
+.apex-focus .big em {
+  display: block;
+  white-space: nowrap;
+  font-style: normal;
+}
+.apex-focus .big em {
+  color: var(--clay);
+}
+.apex-focus .kicker {
+  gap: 12px;
+  white-space: pre;
+  font-weight: 660;
+  letter-spacing: 0.15em;
+  margin-bottom: clamp(18px, 2.8vh, 48px);
+}
+.apex-focus .kicker i,
+.apex-focus .coach i {
+  display: block;
+  width: 23px;
+  height: 12px;
+  transform: skew(-24deg);
+  background: linear-gradient(
+    to right,
+    var(--accent) 0 22%,
+    transparent 22% 39%,
+    var(--accent) 39% 61%,
+    transparent 61% 78%,
+    var(--accent) 78% 100%
+  );
+}
+.apex-focus .intro p,
+.apex-focus .side > p {
+  font-size: clamp(15px, min(1.22vw, 2.25vh), 26px);
+  max-width: 24em;
+  line-height: 1.52;
+  letter-spacing: -0.017em;
+  margin-top: clamp(18px, 3.3vh, 55px);
+  font-weight: 430;
+  color: #f5f5f0cf;
+}
+.apex-focus .arena,
+.apex-focus .basket,
+.apex-focus .mist,
+.apex-focus .orange,
+.apex-focus .paper,
+.apex-focus .lab-bg,
+.apex-focus .vault {
+  inset: 0;
+}
+.apex-focus .arena {
+  background: #070707 url(/in-focus/arena.webp) center 58% / cover no-repeat;
+}
+.apex-focus .mist {
+  background:
+    linear-gradient(90deg, #05050470, transparent 56%), linear-gradient(transparent 72%, #070706ad),
+    radial-gradient(ellipse 48% 80% at 72% 48%, #e3934d0e, transparent);
+}
+.apex-focus .jump {
+  width: min(53vw, 67vh);
+  aspect-ratio: 1122/1402;
+  top: 11.65vh;
+  left: 69%;
+  will-change: transform;
+}
+.apex-focus .jump img {
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(-3px 7px 26px #0003);
+}
+.apex-focus .track,
+.apex-focus .joints {
+  overflow: visible;
+}
+.apex-focus .trail,
+.apex-focus .spark {
+  stroke-width: 1.5;
+  stroke: #fff9;
+  stroke-dasharray: 6 12;
+}
+.apex-focus .spark {
+  stroke: var(--clay);
+  stroke-width: 4;
+  stroke-dasharray: 64 3000;
+  animation: apexRun 4s ease-in-out infinite;
+}
+@keyframes apexRun {
+  from {
+    stroke-dashoffset: 70;
+  }
+  to {
+    stroke-dashoffset: -2400;
+  }
+}
+.apex-focus .traces {
+  stroke: #fff;
+  stroke-width: 1.3;
+  opacity: 0.5;
+}
+.apex-focus .dots {
+  fill: white;
+  stroke: #f70;
+  stroke-width: 2.5;
+}
+.apex-focus .radar {
+  stroke: #fffb;
+  stroke-width: 1.5;
+}
+.apex-focus .intro,
+.apex-focus .side {
+  left: var(--l);
+  top: 50%;
+  width: 43vw;
+  transform: translateY(-50%);
+  z-index: 3;
+}
+.apex-focus .intro h1 {
+  font-size: min(10.98vw, 18.2vh);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+.apex-focus .intro p {
+  max-width: min(31vw, 25em);
+}
+.apex-focus .primary {
+  margin-top: clamp(23px, 4vh, 65px);
+  font-size: clamp(14px, 1.02vw, 22px);
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  border-radius: 46px;
+  background: var(--clay);
+  color: #100d0b;
+  gap: 1.9em;
+  padding: 1.15em 1.8em;
+  transition:
+    translate 0.22s,
+    background 0.22s;
+}
+.apex-focus .primary:hover {
+  background: var(--white);
+  translate: 0 -3px;
+}
+.apex-focus .primary svg {
+  stroke-width: 2.1;
+}
+.apex-focus .replay svg {
+  width: 42%;
+  height: 42%;
+}
+.apex-focus .library {
+  color: var(--ink);
+}
+.apex-focus .orange {
+  background: #ff5c1b;
+  transform-origin: 50% 100%;
+}
+.apex-focus .print,
+.apex-focus .drill-legend,
+.apex-focus .rack {
+  width: 100%;
+  text-align: center;
+}
+.apex-focus .print {
+  top: 12.2%;
+}
+.apex-focus .print .kicker {
+  margin-bottom: 1.35vh;
+}
+.apex-focus .print i {
+  --accent: var(--ink);
+}
+.apex-focus .print .big {
+  font-size: min(11.4vw, 13.65vh);
+  letter-spacing: -0.03em;
+}
+.apex-focus .rack {
+  height: 44vh;
+  top: 52.4%;
+  perspective: 130vh;
+  transform: translateY(-50%);
+}
+.apex-focus .poster {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 100%;
+  aspect-ratio: 0.768;
+  color: white;
+  overflow: hidden;
+  background: #141414;
+  box-shadow: 0 28px 55px -22px #34170791;
+  transform-origin: center;
+  will-change: transform;
+  isolation: isolate;
+}
+.apex-focus .photo,
+.apex-focus .poster:after {
+  position: absolute;
+  inset: 0;
+}
+.apex-focus .photo {
+  background: url(/in-focus/drills.webp) 0% 33%/300% auto no-repeat;
+  transition: scale 0.45s;
+}
+.apex-focus .poster:hover .photo {
+  scale: 1.045;
+}
+.apex-focus .poster[data-n="1"] .photo {
+  background-position: 50% 33%;
+}
+.apex-focus .poster[data-n="2"] .photo {
+  background-position: 100% 33%;
+}
+.apex-focus .poster:after {
+  content: "";
+  background: linear-gradient(#08080673, transparent 20% 52%, #080806da);
+  z-index: 1;
+}
+.apex-focus .poster .id,
+.apex-focus .poster .type,
+.apex-focus .poster .sight {
+  position: absolute;
+  z-index: 2;
+}
+.apex-focus .poster .id {
+  left: 8%;
+  top: 6.5%;
+  letter-spacing: 0.06em;
+  font-size: clamp(11px, 1.4vh, 24px);
+}
+.apex-focus .poster .sight {
+  top: 5%;
+  right: 6%;
+  opacity: 0.45;
+}
+.apex-focus .sight svg {
+  width: 3.2vh;
+  height: 3.2vh;
+}
+.apex-focus .poster[aria-pressed="true"] .sight {
+  opacity: 1;
+  color: var(--clay);
+}
+.apex-focus .poster .type {
+  bottom: 6.5%;
+  left: 8%;
+  font-size: 5.85vh;
+  letter-spacing: -0.02em;
+}
+.apex-focus .drill-legend {
+  top: 82%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2vw;
+}
+.apex-focus .drill-legend b {
+  font-size: 1.15em;
+  letter-spacing: -0.035em;
+}
+.apex-focus .drill-legend p {
+  font-size: 0.91em;
+  margin-top: 4px;
+}
+.apex-focus .drill-legend > div {
+  width: max(33vw, 390px);
+}
+.apex-focus.day .circle,
+.apex-focus .drill-legend .circle {
+  border-color: #10100f80;
+}
+.apex-focus .left svg,
+.apex-focus .prev svg {
+  transform: rotate(180deg);
+}
+.apex-focus .lab-bg {
+  background: radial-gradient(ellipse 39% 66% at 55% 53%, #343536, #181919 57%, #0c0d0e 100%);
+}
+.apex-focus .lab-grid {
+  background-image:
+    linear-gradient(#aaa2 1px, transparent 1px), linear-gradient(90deg, #aaa2 1px, transparent 1px);
+  background-size: 7vh 7vh;
+  mask-image: radial-gradient(ellipse 49% 84% at 56% 46%, #0007, transparent);
+}
+.apex-focus .reticle {
+  left: 37%;
+  width: 35%;
+  height: 63%;
+  top: 16%;
+}
+.apex-focus .reticle i {
+  position: absolute;
+  border: solid #fff7;
+  border-width: 1.5px 0 0 1.5px;
+  width: 22px;
+  height: 22px;
+}
+.apex-focus .reticle i:nth-child(2) {
+  right: 0;
+  transform: rotate(90deg);
+}
+.apex-focus .reticle i:nth-child(3) {
+  bottom: 0;
+  right: 0;
+  transform: rotate(180deg);
+}
+.apex-focus .reticle i:nth-child(4) {
+  bottom: 0;
+  left: 0;
+  transform: rotate(-90deg);
+}
+.apex-focus .scanline {
+  background: linear-gradient(90deg, transparent 24%, #ff5719 50%, transparent 79%);
+  height: 1px;
+  box-shadow: 0 0 30px #ff561859;
+}
+.apex-focus .lab-title {
+  width: 27%;
+}
+.apex-focus .lab-title .big {
+  font-size: min(8.65vw, 15vh);
+}
+.apex-focus .side > p {
+  font-size: clamp(14px, min(1.14vw, 2.05vh), 23px);
+  max-width: 22em;
+}
+.apex-focus .lab .kicker {
+  font-size: clamp(9px, 0.68vw, 16px);
+}
+.apex-focus .focus-note {
+  left: 76%;
+  top: 47%;
+  width: 18.5%;
+  max-width: 340px;
+}
+.apex-focus .focus-note .micro {
+  gap: 0.62em;
+}
+.apex-focus .focus-note b {
+  color: var(--clay);
+}
+.apex-focus .focus-note strong {
+  display: block;
+  margin: 0.65em 0 0.3em;
+  font-size: 1.42em;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+.apex-focus .focus-note p {
+  color: #c6c6c3;
+  font-size: 0.96em;
+}
+.apex-focus .leader {
+  stroke: var(--clay);
+  stroke-width: 1;
+  overflow: visible;
+}
+.apex-focus .leader circle {
+  fill: #fff;
+  stroke-width: 2;
+}
+.apex-focus .transport {
+  left: 54.5%;
+  bottom: 14%;
+  display: flex;
+  align-items: start;
+  width: 34vw;
+  gap: 22px;
+}
+.apex-focus .sequence {
+  flex: 1;
+}
+.apex-focus input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 0;
+  appearance: none;
+  background: repeating-linear-gradient(90deg, #fff6 0 1px, transparent 1px 2%) center/100% 40% no-repeat;
+  height: 29px;
+  cursor: ew-resize;
+}
+.apex-focus input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 3px;
+  height: 26px;
+  background: var(--clay);
+  box-shadow: 0 0 15px #ff4b008a;
+}
+.apex-focus input[type="range"]::-moz-range-thumb {
+  border: 0;
+  width: 3px;
+  height: 26px;
+  background: var(--clay);
+}
+.apex-focus .chapters {
+  display: flex;
+  justify-content: space-between;
+}
+.apex-focus .chapters button {
+  letter-spacing: 0.085em;
+  font-size: clamp(10px, 0.68vw, 15px);
+  height: 28px;
+  opacity: 0.65;
+}
+.apex-focus .chapters button[aria-pressed="true"],
+.apex-focus .chapters button:hover {
+  color: var(--clay);
+  opacity: 1;
+}
+.apex-focus .replay {
+  margin-top: 3px;
+}
+.apex-focus .playing svg {
+  display: none;
+}
+.apex-focus .playing:after {
+  content: "";
+  border-inline: 3px solid;
+  width: 4px;
+  height: 12px;
+}
+.apex-focus .review {
+  color: #131412;
+}
+.apex-focus .paper {
+  background: radial-gradient(at 34% 45%, #fff 0%, #eeede5 69%, #e6e5dc);
+}
+.apex-focus .reports {
+  width: 54%;
+  height: 100%;
+  perspective: 150vh;
+  z-index: 1;
+}
+.apex-focus .pages {
+  position: absolute;
+  top: 48%;
+  left: 53%;
+  width: min(32vw, 48vh);
+  aspect-ratio: 0.88;
+  transform-style: preserve-3d;
+  font-size: min(1.18vw, 1.8vh);
+}
+.apex-focus .report {
+  position: absolute;
+  inset: 0;
+  background: #faf9f6;
+  box-shadow: 0 1.7em 4em -1em #15150e42;
+  padding: 8%;
+  border-radius: 0.32em;
+}
+.apex-focus .folder {
+  background: var(--clay);
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  font-size: 0.72em;
+}
+.apex-focus .folder svg {
+  width: 3.6em;
+  height: 2em;
+}
+.apex-focus .under {
+  color: #fff;
+  background: #1b1b1a;
+}
+.apex-focus .rule {
+  display: flex;
+  gap: 0.8em;
+  justify-content: flex-start;
+  align-items: center;
+  border-bottom: 1px solid #8886;
+  padding-bottom: 1.25em;
+}
+.apex-focus .report .micro,
+.apex-focus .feedback-float .micro {
+  font-size: 0.64em;
+}
+.apex-focus .rule svg {
+  width: 2.6em;
+  height: 1.9em;
+  color: var(--clay);
+}
+.apex-focus .rule .date,
+.apex-focus .feedback-float .micro span:last-child {
+  margin-left: auto;
+}
+.apex-focus .sheet h3 {
+  font-size: 1.94em;
+  letter-spacing: -0.06em;
+  margin: 7% 0;
+  line-height: 1;
+}
+.apex-focus .metric,
+.apex-focus .ticks {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.79em;
+  font-weight: 660;
+}
+.apex-focus .metric span + span,
+.apex-focus .ticks {
+  opacity: 0.55;
+  font-size: 0.85em;
+}
+.apex-focus .plot {
+  margin: 4% 0 5%;
+}
+.apex-focus .plot svg {
+  width: 100%;
+  height: 6.3em;
+  stroke: var(--clay);
+  stroke-width: 3;
+}
+.apex-focus .plot .lines {
+  stroke: #1113;
+  stroke-width: 1;
+  stroke-dasharray: 3 6;
+}
+.apex-focus .evo {
+  stroke-dasharray: 100;
+  stroke-width: 4;
+}
+.apex-focus .plot circle {
+  fill: var(--white);
+}
+.apex-focus .ticks {
+  font-size: 0.62em;
+}
+.apex-focus .coach {
+  width: 50%;
+  border-top: 1px solid #15151238;
+  padding-top: 6%;
+}
+.apex-focus .coach .micro,
+.apex-focus .feedback-float .micro {
+  display: flex;
+  gap: 0.85em;
+  justify-content: start;
+}
+.apex-focus .coach i {
+  width: 1.6em;
+  height: 0.92em;
+}
+.apex-focus .coach p,
+.apex-focus .feedback-float p {
+  font-size: 0.86em;
+  letter-spacing: -0.012em;
+  line-height: 1.45;
+  margin-top: 0.7em;
+}
+.apex-focus .feedback-float {
+  position: absolute;
+  background: #171816;
+  color: #fff;
+  box-shadow: 0 1.5em 3em -0.8em #15150e52;
+  border-radius: 0.48em;
+  width: 76%;
+  bottom: -16%;
+  right: -22%;
+  padding: 6.5%;
+}
+.apex-focus .feedback-float svg {
+  color: var(--clay);
+  width: 2.25em;
+  height: 2.25em;
+}
+.apex-focus .feedback-float .micro span:last-child {
+  opacity: 0.55;
+}
+.apex-focus .review-title {
+  left: 59%;
+  width: 34vw;
+}
+.apex-focus .review-title p {
+  color: #494945;
+}
+.apex-focus .asks {
+  margin-top: 3.9vh;
+  width: 95%;
+}
+.apex-focus .asks button {
+  justify-content: space-between;
+  text-align: left;
+  display: flex;
+  width: 100%;
+  padding: 1.04em 0;
+  border-top: 1px solid #1114;
+  font-size: 0.98em;
+  letter-spacing: -0.025em;
+}
+.apex-focus .asks button:last-child {
+  border-bottom: 1px solid #1114;
+}
+.apex-focus .asks button[aria-pressed="true"] svg,
+.apex-focus .asks button:hover svg {
+  color: #ef4800;
+}
+.apex-focus .asks button[aria-pressed="true"] {
+  font-weight: 730;
+}
+.apex-focus .vault {
+  background: radial-gradient(ellipse at 72% 56%, #433125, #181815 38%, #0c0d0c 76%);
+}
+.apex-focus .team-title {
+  width: 39vw;
+}
+.apex-focus .team-title .big {
+  font-size: min(8.75vw, 14vh);
+}
+.apex-focus .roles {
+  display: flex;
+  gap: 2vw;
+  margin: 5.3vh 0 0;
+}
+.apex-focus .roles button {
+  position: relative;
+  padding-bottom: 0.81em;
+  opacity: 0.6;
+  letter-spacing: -0.022em;
+  font-weight: 580;
+}
+.apex-focus .roles button:is(:hover, [aria-pressed="true"]) {
+  opacity: 1;
+}
+.apex-focus .team-title .role-detail {
+  margin-top: 2.3vh;
+  min-height: 4.7em;
+}
+.apex-focus .orbit-zone {
+  width: 53vw;
+  height: 59%;
+  top: 19%;
+  left: 45.5%;
+  pointer-events: auto;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.apex-focus .orbit-zone:active {
+  cursor: grabbing;
+}
+.apex-focus .court-turn {
+  display: flex;
+  align-items: center;
+  gap: 1.6em;
+  left: 70.5%;
+  bottom: 15.3%;
+}
+.apex-focus .court-turn .circle {
+  height: 2.4em;
+}
+.apex-focus .court-turn svg {
+  width: 1em;
+}
+.apex-focus .basket {
+  background: url(/in-focus/net.webp) center/cover no-repeat;
+}
+.apex-focus .finish-title {
+  left: 56.5%;
+  width: 40vw;
+}
+.apex-focus .finish-title .big {
+  font-size: min(9.4vw, 16vh);
+}
+.apex-focus .by {
+  bottom: 14%;
+  left: var(--pad);
+  width: clamp(124px, 11vw, 220px);
+}
+.apex-focus .by img {
+  width: 100%;
+  filter: brightness(0) invert(1);
+}
+.apex-focus:lang(zh) .big {
+  font-family: "Microsoft YaHei", system-ui, sans-serif;
+  letter-spacing: -0.075em;
+  font-weight: 950;
+  font-size: min(7.15vw, 12vh);
+  line-height: 1.1;
+}
+.apex-focus:lang(zh) .type {
+  font-family: system-ui;
+  font-size: 4.5vh;
+  letter-spacing: -0.05em;
+}
+.apex-focus:lang(zh) .team .big {
+  font-size: min(6.7vw, 12vh);
+}
+.apex-focus:lang(zh) .intro p,
+.apex-focus:lang(zh) .side > p {
+  line-height: 1.75;
+}
+@media (prefers-reduced-motion: reduce) {
+  .apex-focus *,
+  .apex-focus *:after,
+  .apex-focus *:before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.apex-focus .poster:after,
+.apex-focus .poster .id,
+.apex-focus .poster .type,
+.apex-focus .poster .sight {
+  opacity: var(--art, 1);
+}
+.apex-focus .standin {
+  right: auto;
+  bottom: auto;
+  object-fit: contain;
+}
+.apex-focus .standin.man {
+  left: 54%;
+  top: 48%;
+  height: 61%;
+  width: auto;
+}
+.apex-focus .standin.model {
+  left: 71%;
+  top: 47%;
+  width: 51%;
+  height: auto;
+}
+.apex-focus.paperfoot footer {
+  color: var(--ink);
+}
+.apex-focus:not(.paperfoot) footer {
+  color: var(--white);
+}
+@media (max-width: 1050px) {
+  .apex-focus {
+    --pad: 4.1vw;
+    --l: 6vw;
+  }
+  .apex-focus nav {
+    gap: 2vw;
+  }
+  .apex-focus .login {
+    padding: 0.68em 1.1em;
+  }
+  .apex-focus .primary {
+    gap: 1.2em;
+    padding: 1em 1.45em;
+  }
+  .apex-focus .brand span {
+    display: none;
+  }
+  .apex-focus .lab .kicker {
+    white-space: normal;
+  }
+}
+@media (min-aspect-ratio: 11/10) and (max-aspect-ratio: 4/3) {
+  .apex-focus .intro p {
+    max-width: 37vw;
+  }
+  .apex-focus .side > p {
+    font-size: 14px;
+  }
+  .apex-focus .jump {
+    width: min(58vw, 65vh);
+    top: 13%;
+  }
+  .apex-focus .type {
+    font-size: 5.3vh;
+  }
+  .apex-focus .rack {
+    height: 40vh;
+  }
+}
+@media (max-aspect-ratio: 11/10), (max-width: 820px) {
+  .apex-focus nav {
+    display: none;
+  }
+  .apex-focus.open nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+    position: absolute;
+    inset: 100% 0 auto;
+    width: 100%;
+    transform: none;
+    background: #0e0f0f;
+    color: white;
+    font-size: 18px;
+    pointer-events: auto;
+    padding: 0 6vw 18px;
+  }
+  .apex-focus.open nav a {
+    justify-content: start;
+    padding: 16px 0;
+    border-top: 1px solid #ffffff2b;
+  }
+  .apex-focus header .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 28px;
+    height: 38px;
+    align-items: end;
+  }
+  .apex-focus .menu i {
+    width: 23px;
+    height: 1.5px;
+    background: currentColor;
+    transition: 0.25s;
+  }
+  .apex-focus.open .menu i:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+  .apex-focus.open .menu i + i {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+  .apex-focus.open header {
+    color: white;
+    background: #0e0f0f;
+  }
+  .apex-focus .utilities {
+    gap: clamp(13px, 4vw, 29px);
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  .apex-focus {
+    --pad: 6vw;
+    --l: 7vw;
+    --head: 9svh;
+    --fh: 7.25svh;
+  }
+  .apex-focus header {
+    min-height: 54px;
+    font-size: clamp(12px, 2vw, 16px);
+  }
+  .apex-focus .brand {
+    font-size: clamp(21px, 3.7vw, 34px);
+  }
+  .apex-focus .login {
+    min-height: 34px;
+    gap: 0.9em;
+    padding: 0.72em 1.27em;
+  }
+  .apex-focus footer {
+    margin-bottom: max(1.2svh, env(safe-area-inset-bottom));
+  }
+  .apex-focus footer .sound .micro {
+    display: none;
+  }
+  .apex-focus header:before {
+    inset: 0 0 -19%;
+    background: linear-gradient(#000b, transparent);
+  }
+  .apex-focus.day header:before {
+    opacity: 0;
+  }
+  .apex-focus .arena {
+    background-position: 76% 54%;
+  }
+  .apex-focus .jump {
+    width: min(85vw, 49svh);
+    top: 9.2svh;
+    left: 58%;
+  }
+  .apex-focus .mist {
+    background: linear-gradient(0deg, #060606 2%, #070707b3 28%, transparent 64%);
+  }
+  .apex-focus .start:after,
+  .apex-focus .finish:after {
+    content: "";
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(transparent, #08080780 30%, #070706bd 70%, #08080699);
+    z-index: 1;
+  }
+  .apex-focus .intro {
+    width: 87%;
+    top: auto;
+    bottom: 12.6svh;
+    transform: none;
+  }
+  .apex-focus .intro h1 {
+    font-size: min(18.42vw, 10.4svh);
+  }
+  .apex-focus .kicker,
+  .apex-focus .lab .kicker {
+    font-size: clamp(9px, 1.5vw, 14px);
+    gap: 9px;
+    margin-bottom: 1.7svh;
+  }
+  .apex-focus .kicker i {
+    height: 10px;
+    width: 19px;
+  }
+  .apex-focus .intro p,
+  .apex-focus .side > p {
+    font-size: clamp(14px, 2.3vw, 22px);
+    max-width: 93%;
+    line-height: 1.45;
+    margin-top: 2.1svh;
+  }
+  .apex-focus .primary {
+    gap: 5.5vw;
+    margin-top: 2.55svh;
+  }
+  .apex-focus .primary {
+    font-size: clamp(13px, 2.2vw, 18px);
+  }
+  .apex-focus .print {
+    top: 15svh;
+  }
+  .apex-focus .print .big {
+    font-size: 12.1vw;
+  }
+  .apex-focus .rack {
+    height: min(70vw, 38svh);
+    top: 49svh;
+    perspective: 140vw;
+  }
+  .apex-focus .poster .type {
+    font-size: min(8vw, 5svh);
+  }
+  .apex-focus .poster .id {
+    font-size: 11px;
+  }
+  .apex-focus .drill-legend {
+    top: 76.5svh;
+    padding: 0 var(--pad);
+    gap: 3vw;
+    justify-content: space-between;
+  }
+  .apex-focus .drill-legend > div {
+    width: 69%;
+  }
+  .apex-focus .drill-legend p {
+    font-size: clamp(13px, 2.05vw, 18px);
+  }
+  .apex-focus .drill-legend b {
+    font-size: clamp(16px, 2.75vw, 23px);
+  }
+  .apex-focus .lab-bg {
+    background: radial-gradient(ellipse 64% 43% at 50% 43%, #38393b, #131414 72%, #0d0e0e);
+  }
+  .apex-focus .reticle {
+    left: 18%;
+    top: 23svh;
+    width: 64%;
+    height: 39svh;
+  }
+  .apex-focus .side {
+    width: 86%;
+    transform: none;
+  }
+  .apex-focus .lab-title {
+    top: 11svh;
+    text-align: center;
+  }
+  .apex-focus .side .big {
+    font-size: min(13.3vw, 8.25svh);
+    line-height: 1;
+  }
+  .apex-focus .side .big > * {
+    display: inline;
+  }
+  .apex-focus .side .big em:before {
+    content: " ";
+  }
+  .apex-focus .lab .kicker {
+    margin-bottom: 1svh;
+  }
+  .apex-focus .lab-title > p {
+    display: none;
+  }
+  .apex-focus .focus-note {
+    max-width: none;
+    width: 82%;
+    left: 9%;
+    text-align: center;
+    top: 65svh;
+  }
+  .apex-focus .focus-note .micro {
+    font-size: 10px;
+    vertical-align: middle;
+  }
+  .apex-focus .focus-note strong {
+    font-size: 1.17em;
+    display: inline;
+    vertical-align: middle;
+    margin: 0 0 0 14px;
+  }
+  .apex-focus .focus-note p {
+    font-size: clamp(14px, 2.2vw, 21px);
+    max-width: 24em;
+    margin: 1svh auto 0;
+  }
+  .apex-focus .transport {
+    bottom: auto;
+    top: 79svh;
+    width: 80%;
+    left: 50%;
+    align-items: center;
+  }
+  .apex-focus .transport .circle {
+    margin-top: 0;
+  }
+  .apex-focus .reports {
+    width: 100%;
+    height: 49svh;
+  }
+  .apex-focus .pages {
+    top: 55%;
+    left: 48%;
+    width: min(62vw, 31svh);
+    font-size: min(2.9vw, 1.42svh);
+    aspect-ratio: 1.155;
+  }
+  .apex-focus .sheet h3 {
+    margin: 5% 0;
+    font-size: 1.7em;
+  }
+  .apex-focus .sheet .rule {
+    padding-bottom: 6px;
+  }
+  .apex-focus .plot {
+    margin: 5% 0;
+  }
+  .apex-focus .plot svg {
+    height: 5.15em;
+  }
+  .apex-focus .coach {
+    display: none;
+  }
+  .apex-focus .feedback-float {
+    width: 112%;
+    right: -16%;
+    padding: 5%;
+    bottom: -31%;
+  }
+  .apex-focus .feedback-float p {
+    font-size: clamp(11px, 2.85vw, 15px);
+    line-height: 1.35;
+  }
+  .apex-focus .feedback-float .micro {
+    font-size: clamp(8px, 2vw, 11px);
+  }
+  .apex-focus .orbit-zone {
+    width: 94%;
+    height: 29%;
+    top: 16%;
+    left: 3%;
+  }
+  .apex-focus .review-title {
+    top: 53svh;
+    left: var(--l);
+  }
+  .apex-focus .asks {
+    width: 100%;
+    margin-top: 2.05svh;
+  }
+  .apex-focus .asks button {
+    padding: 1.36svh 0;
+    font-size: clamp(13px, 2.2vw, 19px);
+  }
+  .apex-focus .team-title {
+    top: 55.3svh;
+  }
+  .apex-focus .team-title .big {
+    font-size: min(10vw, 7.8svh);
+  }
+  .apex-focus .roles {
+    margin: 2.8svh 0 0;
+    gap: 6vw;
+    font-size: clamp(14px, 2.55vw, 22px);
+  }
+  .apex-focus .court-turn {
+    left: 50%;
+    top: 45.2svh;
+    bottom: auto;
+    gap: 18px;
+    white-space: nowrap;
+  }
+  .apex-focus .court-turn .circle {
+    height: 35px;
+  }
+  .apex-focus .team-title .role-detail {
+    margin-top: 1.8svh;
+    min-height: 0;
+  }
+  .apex-focus .team-title .kicker {
+    margin-bottom: 1.2svh;
+  }
+  .apex-focus .basket {
+    background-size: auto 65%;
+    background-position: 14% 0;
+    background-color: #090907;
+  }
+  .apex-focus .finish:after {
+    background: linear-gradient(transparent, #080806f5 47%);
+  }
+  .apex-focus .finish-title {
+    bottom: 17svh;
+    left: var(--l);
+  }
+  .apex-focus .finish-title .big {
+    font-size: min(11.9vw, 8.6svh);
+  }
+  .apex-focus .by {
+    left: auto;
+    right: var(--l);
+    z-index: 4;
+    bottom: 18.5svh;
+    width: 27vw;
+  }
+  .apex-focus .standin.man {
+    left: 50%;
+    top: 42%;
+    height: 42svh;
+  }
+  .apex-focus .standin.model {
+    left: 50%;
+    top: 32%;
+    width: min(91vw, 64svh);
+  }
+  .apex-focus:lang(zh) .big em:before {
+    content: "";
+  }
+  .apex-focus:lang(zh) .intro .big {
+    font-size: min(14vw, 8.3svh);
+  }
+  .apex-focus:lang(zh) .type {
+    font-size: 6.9vw;
+  }
+  .apex-focus:lang(zh) .print .big {
+    font-size: 12vw;
+  }
+  .apex-focus:lang(zh) .side .big {
+    font-size: min(10.8vw, 7.3svh);
+  }
+  .apex-focus:lang(zh) .team .big {
+    font-size: min(8.6vw, 6svh);
+  }
+  .apex-focus:lang(zh) .intro p,
+  .apex-focus:lang(zh) .side > p {
+    line-height: 1.5;
+  }
+}
+@media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 11/10) {
+  .apex-focus .jump {
+    width: 52svh;
+    left: 64%;
+    top: 11svh;
+  }
+  .apex-focus .intro p,
+  .apex-focus .side > p {
+    max-width: 30em;
+  }
+  .apex-focus .team-title .big {
+    font-size: 6.4svh;
+  }
+  .apex-focus .reports .pages {
+    width: 32svh;
+  }
+}
+@media (max-width: 370px) {
+  .apex-focus .language svg {
+    display: none;
+  }
+  .apex-focus .utilities {
+    gap: 14px;
+  }
+  .apex-focus .primary {
+    padding: 1em 1.15em;
+    gap: 0.7em;
+  }
+}
+@media (max-height: 660px) and (max-aspect-ratio: 11/10) {
+  .apex-focus .kicker {
+    font-size: 8px;
+  }
+  .apex-focus .intro p,
+  .apex-focus .side > p,
+  .apex-focus .focus-note p {
+    font-size: 13px;
+  }
+  .apex-focus .primary {
+    margin-top: 1.8svh;
+  }
+  .apex-focus .jump {
+    width: 46svh;
+  }
+  .apex-focus .feedback-float .micro svg {
+    width: 1.45em;
+    height: 1.45em;
+  }
+  .apex-focus .intro h1 {
+    font-size: 10svh;
+  }
+  .apex-focus .print .big {
+    font-size: 13.25vw;
+  }
+  .apex-focus .team-title {
+    top: 56svh;
+  }
+  .apex-focus .pages {
+    top: 52%;
+    width: 34svh;
+  }
+  .apex-focus .feedback-float {
+    width: 126%;
+    right: -19%;
+    bottom: -36%;
+  }
+  .apex-focus .feedback-float p {
+    font-size: 10px;
+    line-height: 1.29;
+  }
+  .apex-focus .print .kicker {
+    margin-bottom: 1svh;
+  }
+  .apex-focus .rack {
+    height: 34svh;
+    top: 48svh;
+  }
+  .apex-focus .transport {
+    top: 79svh;
+  }
+  .apex-focus .role-detail {
+    font-size: 13px;
+  }
+  .apex-focus .side .kicker {
+    margin-bottom: 1svh;
+  }
+}
+@media (max-height: 555px) and (min-aspect-ratio: 11/10) {
+  .apex-focus {
+    --head: 13vh;
+    --fh: 10vh;
+    --l: 6vw;
+  }
+  .apex-focus .login {
+    min-height: 0;
+    padding: 0.48em 1.2em;
+  }
+  .apex-focus .brand {
+    font-size: 19px;
+  }
+  .apex-focus .kicker,
+  .apex-focus .micro,
+  .apex-focus .lab .kicker,
+  .apex-focus .sound .micro {
+    font-size: 8px;
+    gap: 7px;
+    margin-bottom: 0;
+  }
+  .apex-focus .kicker {
+    margin-bottom: 2.5vh;
+  }
+  .apex-focus .intro h1 {
+    font-size: 16vh;
+  }
+  .apex-focus .intro p,
+  .apex-focus .side > p,
+  .apex-focus .focus-note p {
+    font-size: 12px;
+    margin-top: 2vh;
+  }
+  .apex-focus .intro p {
+    max-width: 39vw;
+  }
+  .apex-focus .primary {
+    margin-top: 2.7vh;
+  }
+  .apex-focus .primary {
+    font-size: 12px;
+    padding: 0.76em 1.3em;
+  }
+  .apex-focus .circle {
+    height: 31px;
+  }
+  .apex-focus .drill-legend {
+    top: 80%;
+  }
+  .apex-focus .drill-legend p,
+  .apex-focus .drill-legend b {
+    font-size: 11px;
+    margin-top: 0;
+  }
+  .apex-focus .drill-legend > div {
+    width: 45%;
+  }
+  .apex-focus .rack {
+    height: 41vh;
+    top: 50%;
+  }
+  .apex-focus .print .kicker {
+    display: none;
+  }
+  .apex-focus .asks {
+    margin-top: 2.2vh;
+  }
+  .apex-focus .asks button {
+    font-size: 11px;
+    padding: 0.7em 0;
+  }
+  .apex-focus .roles {
+    margin-top: 3vh;
+    font-size: 12px;
+  }
+  .apex-focus .team-title .role-detail {
+    margin-top: 1vh;
+  }
+  .apex-focus .focus-note strong {
+    font-size: 15px;
+  }
+  .apex-focus .transport {
+    bottom: 9%;
+  }
+  .apex-focus .court-turn {
+    bottom: 11%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apex-focus section,
+  .apex-focus #analysis,
+  .apex-focus #portal {
+    height: 100vh;
+  }
+}
+
+html:has(.apex-focus) {
+  scrollbar-width: none;
+  background: #0a0a0a;
+}
+.apex-focus {
+  color-scheme: normal;
+}
+.apex-focus img {
+  max-width: none;
+}
+.apex-focus b,
+.apex-focus strong {
+  font-weight: bolder;
+}
+.apex-focus:not(.ready) .jump {
+  transform: translateX(-50%);
+}
+.apex-focus:not(.ready) section:not(#home) .screen,
+.apex-focus:not(.ready) .visual {
+  visibility: hidden;
+}
+.apex-focus .language-error {
+  position: absolute;
+  right: var(--pad);
+  top: 100%;
+  background: #181816;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 8px;
+}
