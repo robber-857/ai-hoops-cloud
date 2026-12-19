@@ -159,18 +159,27 @@ def _result(code: str | None) -> dict[str, str] | None:
     return {"code": code, "url": ACTIVITIES[code]["generic"]["url"]}
 
 
-def lookup_activity(
-    name: str, *, allow_request: Callable[[], bool] | None = None,
-) -> dict[str, str] | None:
-    """Look up an already roster-screened label once per worker and cache window."""
-    if not settings.activity_web_lookup_enabled or not settings.training_assistant_api_key:
-        return None
+def eligible_label(name: str) -> str | None:
+    """Use the same label rules for shared aliases and online requests."""
     label = normalize("NFKC", name).strip(" ")
     if not _LABEL.fullmatch(label) or _EXCLUDED.search(label) or len(label.split()) > 8:
         return None
     key = normalize_name(label)
     if len(key) < 2 or sum(c.isdigit() for c in key) > 3 or not is_exercise_candidate(label):
         return None
+    return label
+
+
+def lookup_activity(
+    name: str, *, allow_request: Callable[[], bool] | None = None,
+) -> dict[str, str] | None:
+    """Look up an already roster-screened label once per worker and cache window."""
+    if not settings.activity_web_lookup_enabled or not settings.training_assistant_api_key:
+        return None
+    label = eligible_label(name)
+    if not label:
+        return None
+    key = normalize_name(label)
 
     with _condition:
         if not _condition.wait_for(lambda: key not in _pending, timeout=_TIMEOUT):

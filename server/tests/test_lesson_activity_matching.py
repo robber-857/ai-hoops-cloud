@@ -1,23 +1,45 @@
+import json
 import os
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
+from hashlib import sha256
+from threading import Barrier
 from unittest.mock import patch
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
+from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user, get_db
 from app.core.config import settings
 from app.main import create_app
+from app.models.camp_class import CampClass
+from app.models.class_member import ClassMember
+from app.models.exercise_activity_alias import ExerciseActivityAlias
 from app.models.player_profile_revision import PlayerProfileRevision
+from app.models.user import User
+from app.schemas.camp_lesson import LessonRead
 from app.schemas.camp_plan import PlanItem
 from app.services import activity_web_lookup, lesson_activity_lookup
+from app.services.activity_catalog import normalize_name
 from app.services.camp_lesson_service import resolve_lesson_items
 from app.services.class_report_service import ClassReportService, _total_minutes
 from app.services.exercise_energy_service import calculate_lesson
+from app.services.shared_activity_catalog import shared_matches
 import test_activity_web_lookup as provider
 import test_class_reports as fixtures
+
+
+_MATCH = "/api/v1/coach/exercise-activities/match"
+
+
+def unfamiliar_name():
+    # A prior test run may have populated the shared catalog. Keep the suffix
+    # alphabetic so that it passes the provider's non-identifying label filter.
+    suffix = uuid4().hex[:10].translate(str.maketrans("0123456789", "ghijklmnop"))
+    return f"Spider crawl push press {suffix}"
 
 
 class MatchingTests(unittest.TestCase):
@@ -96,11 +118,19 @@ class SessionMatchingTests(unittest.TestCase):
                 item.minutes = activity.actual_minutes
         return data
 
-    def client(self):
+    def client(self, *, db=None, coach=None):
         app = create_app()
-        app.dependency_overrides[get_db] = lambda: self.db
-        app.dependency_overrides[get_current_user] = lambda: self.coach
+        app.dependency_overrides[get_db] = lambda: db if db is not None else self.db
+        app.dependency_overrides[get_current_user] = lambda: coach if coach is not None else self.coach
         return self.enterContext(TestClient(app))
+
+    def mock_search(self, **response_options):
+        self.enterContext(patch.object(settings, "training_assistant_api_key", "fake-key"))
+        self.enterContext(patch.object(settings, "activity_web_lookup_enabled", True))
+        self.enterContext(patch.dict(activity_web_lookup._cache, clear=True))
+        return self.enterContext(patch.object(
+            activity_web_lookup, "urlopen", return_value=provider.encoded(provider.response(**response_options))
+        ))
 
     def test_timers_from_plan_through_frozen_report(self):
         plan = self.make_plan(items=[
@@ -128,7 +158,7 @@ class SessionMatchingTests(unittest.TestCase):
         self.assertEqual(self.publish(row), result)
 
     def test_web_search_only_on_authorized_save_and_never_for_each_player_or_preview(self):
-        name = "Spider crawl push press"
+        name = unfamiliar_name()
         self.student.nickname = "TestPlayer"
         self.db.commit()
         row = self.create(self.make_plan(items=[
@@ -138,13 +168,10 @@ class SessionMatchingTests(unittest.TestCase):
         client = self.client()
         path = f"/api/v1/coach/classes/{self.klass.public_id}/lessons/{row.public_id}"
         posted = self.confirmed_data(row).model_dump(mode="json")
-        self.enterContext(patch.object(settings, "training_assistant_api_key", "fake-key"))
-        self.enterContext(patch.object(settings, "activity_web_lookup_enabled", True))
-        self.enterContext(patch.dict(activity_web_lookup._cache, clear=True))
-        search = self.enterContext(patch.object(activity_web_lookup, "urlopen",
-            return_value=provider.encoded(provider.response())))
-        hint = client.post("/api/v1/coach/exercise-activities/match", json={"name": name})
-        self.assertEqual(hint.json(), {"activity": None, "web_enabled": True})
+        search = self.mock_search()
+        hint = client.post(_MATCH, json={"name": name})
+        self.assertIsNone(hint.json()["activity"])
+        self.assertTrue(hint.json()["web_enabled"])
         self.assertEqual(client.put(path, json=dict(posted, expected_version=90)).status_code, 409)
         self.assertEqual(client.put(path.replace(str(row.public_id), str(uuid4())), json=posted).status_code, 404)
         search.assert_not_called()
@@ -165,3 +192,123 @@ class SessionMatchingTests(unittest.TestCase):
         self.assertEqual(estimate["match_type"], "web")
         self.assertEqual(self.publish(saved), receipt)
         search.assert_called_once()
+
+    def test_verified_match_is_shared_across_coaches_after_cache_clear(self):
+        name = unfamiliar_name()
+        search = self.mock_search()
+        row = self.create(self.make_plan(items=[dict(name=name, seconds_per_set=30)]))
+        path = f"/api/v1/coach/classes/{self.klass.public_id}/lessons/{row.public_id}"
+        saved = self.client().put(path, json=self.confirmed_data(row).model_dump(mode="json"))
+        self.assertEqual(saved.status_code, 200, saved.text)
+        self.assertEqual(saved.json()["items"][0]["match_type"], "web")
+        search.assert_called_once()
+        activity_web_lookup._cache.clear()
+
+        # Another session, another class, and a coach with no access to the original.
+        db = self.enterContext(Session(self.engine))
+        coach = db.get(User, self.outsider.id)
+        klass = CampClass(camp_id=self.klass.camp_id, name="Another class", code=uuid4().hex)
+        db.add(klass)
+        db.flush()
+        db.add_all([
+            ClassMember(class_id=klass.id, user_id=coach.id, member_role="coach"),
+            ClassMember(class_id=klass.id, user_id=self.peer.id, member_role="student"),
+        ])
+        db.commit()
+        other = self.client(db=db, coach=coach)
+        self.assertEqual(other.get(path).status_code, 404)
+        base = f"/api/v1/coach/classes/{klass.public_id}"
+        variant = name.upper().replace(" ", "-")
+        with patch.object(settings, "training_assistant_api_key", None):
+            hint = other.post(_MATCH, json={"name": variant})
+            self.assertEqual(hint.status_code, 200, hint.text)
+            self.assertFalse(hint.json()["web_enabled"])
+            self.assertEqual(hint.json()["activity"]["code"], "pushups")
+            self.assertEqual(hint.json()["match_type"], "web")
+            self.assertNotIn(name, hint.text)
+            self.assertNotIn(str(row.public_id), hint.text)
+            plan = other.post(f"{base}/plans", json=dict(
+                request_id=str(uuid4()), title="Second coach", planned_on="2026-10-06",
+                items=[dict(name=variant, seconds_per_set=30) for _ in range(3)],
+            ))
+            self.assertEqual(plan.status_code, 201, plan.text)
+            plan_id = plan.json()["public_id"]
+            published = other.post(f"{base}/plans/{plan_id}/publish",
+                                   json={"expected_version": plan.json()["version"]})
+            self.assertEqual(published.status_code, 200, published.text)
+            created = other.post(f"{base}/lessons", json=dict(
+                request_id=str(uuid4()), plan_public_id=plan_id, held_on="2026-10-06",
+            ))
+            self.assertEqual(created.status_code, 201, created.text)
+            lesson = LessonRead.model_validate(created.json())
+            for item in lesson.items:
+                self.assertEqual((item.activity_code, item.match_type), ("pushups", "web"))
+
+        # With the provider enabled again, saving an unmatched item must also hit
+        # the shared catalog. Explicit choices are scoped to individual items.
+        data = self.confirmed_data(lesson).model_dump(mode="json")
+        data["items"][0].update(activity_code=None, intensity=None, match_type=None)
+        data["items"][1].update(activity_code="burpees", match_type="manual")
+        data["items"][2].update(activity_code=None, intensity=None, match_type="off")
+        updated = other.put(f"{base}/lessons/{lesson.public_id}", json=data)
+        self.assertEqual(updated.status_code, 200, updated.text)
+        self.assertEqual([(i["activity_code"], i["match_type"]) for i in updated.json()["items"]],
+                         [("pushups", "web"), ("burpees", "manual"), (None, "off")])
+        self.assertEqual(other.post(_MATCH, json={"name": name}).json()["activity"]["code"], "pushups")
+        search.assert_called_once()
+
+    def test_unverified_private_and_client_supplied_matches_never_teach_the_catalog(self):
+        search = self.mock_search(url="https://pacompendium.com/sports/")
+        self.student.nickname = "TestPlayer"
+        self.db.commit()
+        names = [unfamiliar_name(), "TestPlayer crawl", unfamiliar_name(), unfamiliar_name()]
+        row = self.create(self.make_plan(items=[dict(name=n, seconds_per_set=30) for n in names]))
+        data = self.confirmed_data(row).model_dump(mode="json")
+        data["items"][2].update(activity_code="pushups", intensity="moderate", match_type="web")
+        data["items"][3].update(match_type="off")
+        path = f"/api/v1/coach/classes/{self.klass.public_id}/lessons/{row.public_id}"
+        result = self.client().put(path, json=data)
+        self.assertEqual(result.status_code, 200, result.text)
+        self.assertEqual([i["match_type"] for i in result.json()["items"]], [None, None, "manual", "off"])
+        search.assert_called_once()
+        self.assertEqual(json.loads(json.loads(search.call_args.args[0].data)["input"]), {"exercise": names[0]})
+        activity_web_lookup._cache.clear()
+        other = self.client(coach=self.outsider)
+        for name in names:
+            self.assertIsNone(other.post(_MATCH, json={"name": name}).json()["activity"])
+        search.assert_called_once()
+
+    def test_release_examples_and_changed_reference(self):
+        names = ["Two handed kettlebell swings", "Dumbbell Turkish get-up"]
+        self.assertEqual(shared_matches(self.db, names), {
+            normalize_name(names[0]): "kettlebell_swings", normalize_name(names[1]): "dumbbells",
+        })
+        name = unfamiliar_name()
+        key = normalize_name(name)
+        digest = sha256(key.encode()).hexdigest()
+        self.db.add(ExerciseActivityAlias(name_hash=digest, activity_code="pushups",
+            reference_code="99999", reference_url=provider._URL))
+        self.db.flush()
+        self.assertEqual(shared_matches(self.db, [name]), {})
+        self.assertEqual(shared_matches(self.db, [name], {key: "pushups"}), {key: "pushups"})
+        self.assertEqual(self.db.get(ExerciseActivityAlias, digest).reference_code, "02022")
+        self.db.rollback()
+        self.assertEqual(shared_matches(self.db, [name]), {})
+
+    def test_concurrent_writers_converge_on_one_verified_alias(self):
+        name = unfamiliar_name()
+        key = normalize_name(name)
+        ready = Barrier(2)
+
+        def store(code):
+            with Session(self.engine) as db:
+                ready.wait(timeout=5)
+                matches = shared_matches(db, [name], {key: code})
+                db.commit()
+                return matches
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            first, second = pool.map(store, ["pushups", "burpees"])
+        self.assertIn(first[key], ("pushups", "burpees"))
+        self.assertEqual(first, second)
+        self.assertEqual(shared_matches(self.db, [name]), first)

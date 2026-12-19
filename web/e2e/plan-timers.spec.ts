@@ -9,6 +9,7 @@ test("timed plan carries active seconds and matched exercise standards into the 
     { name: "burpee", code: "burpees", sets: 3, reps: null, min: 0, sec: 60, total: 3 },
     { name: "Squat-Jump", code: "squat_jumps", sets: 2, reps: 10, min: 1, sec: 15, total: 2.5 },
     { name: "Jumping-Box", code: "box_jumps", sets: 3, reps: null, min: 0, sec: 20, total: 1 },
+    { name: "Dumbbell Turkish get-up", code: "dumbbells", sets: 2, reps: null, min: 0, sec: 45, total: 1.5, shared: true },
   ];
   await login(page, seed.accounts.coach, "/coach/plans");
   await expect(page.getByRole("combobox", { name: "Class", exact: true })).toHaveValue(seed.class.public_id);
@@ -24,7 +25,8 @@ test("timed plan carries active seconds and matched exercise standards into the 
     if (drill.reps) await number("Repetitions").fill(String(drill.reps));
     if (drill.min) await number("Minutes").fill(String(drill.min));
     await number("Seconds").fill(String(drill.sec));
-    await expect(row.getByText("Energy match", { exact: true })).toBeVisible();
+    const hint = drill.shared ? "Using a saved approximate match" : "Energy match";
+    await expect(row.getByText(hint, { exact: true })).toBeVisible();
   }
   await expect(form.getByText("3 min total active time", { exact: true })).toBeVisible();
   await assertNoHorizontalOverflow(page);
@@ -63,7 +65,7 @@ test("timed plan carries active seconds and matched exercise standards into the 
     const intensity = standards.find(activity => activity.code === drill.code)?.default_intensity;
     expect(intensity).toMatch(/^(low|moderate|high)$/);
     expect(lesson.items[index]).toMatchObject({
-      name: drill.name, activity_code: drill.code, match_type: "local", intensity,
+      name: drill.name, activity_code: drill.code, match_type: drill.shared ? "web" : "local", intensity,
     });
     expect(Number(lesson.items[index].actual_minutes)).toBe(drill.total);
     const minutes = Math.floor(drill.total);

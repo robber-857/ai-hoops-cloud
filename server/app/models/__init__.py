@@ -1,6 +1,7 @@
 """SQLAlchemy models."""
 
 from app.models.achievement import Achievement
+from app.models.exercise_activity_alias import ExerciseActivityAlias
 from app.models.assistant_conversation import AssistantConversation, AssistantConversationTurn
 from app.models.recipe import Recipe, RecipePublication
 from app.models.food_catalog import FoodRelease, FoodEntry
@@ -34,6 +35,7 @@ from app.models.verification_code import VerificationCode
 from app.models.video import Video
 
 __all__ = [
+    "ExerciseActivityAlias",
     "AssistantConversation",
     "AssistantConversationTurn",
     "Recipe",
