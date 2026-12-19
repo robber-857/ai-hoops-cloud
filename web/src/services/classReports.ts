@@ -10,6 +10,11 @@ export type ExerciseEnergyTotals = {
 };
 export type ExerciseEnergyItem = {
   status: string;
+  match_type?: 'local'|'web'|'manual'|'off'|null;
+  standard_name?: string|null;
+  standard_name_en?: string|null;
+  mapping_basis?: 'exact_activity'|'similar_activity'|null;
+  lookup_url?: string|null;
   method: 'youth_mety'|'youth_analogy'|'generic_met_approximation'|null;
   gross_kcal: number|null;
   unrounded_kcal: string|null;

@@ -2,6 +2,8 @@
 
 import { useAppLanguage } from "@/components/account/LanguagePreferenceProvider";
 import { useInterfaceText } from "@/hooks/useInterfaceText";
+import { durationLabels, formatPlanDuration } from "@/lib/planDuration";
+import { ActiveTimeFields } from "./ActiveTimeFields";
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -41,6 +43,7 @@ export function LessonEditor({
 }) {
   const t = useInterfaceText();
   const language = useAppLanguage();
+  const zh = language === "zh-CN";
   const [form, setForm] = useState(() => lessonContent(lesson)),
     [dirty, setDirty] = useState(false),
     [busy, setBusy] = useState(false),
@@ -105,7 +108,7 @@ export function LessonEditor({
       window.removeEventListener("beforeunload", unload);
       document.removeEventListener("click", click, true);
     };
-  }, [dirty]);
+  }, [dirty, t]);
   function change(next: LessonContent) {
     setForm(next);
     setDirty(true);
@@ -219,6 +222,9 @@ export function LessonEditor({
     }
   }
   const unknownMinutes = form.items.some((i) => i.actual_minutes === null);
+  const canRematch = form.items.some(i =>
+    i.match_type !== "off" && !i.activity_code && Number(i.actual_minutes) > 0,
+  );
   return (
     <section
       id="lesson-editor"
@@ -244,7 +250,7 @@ export function LessonEditor({
               {i.name} ·{" "}
               {i.duration_minutes === null
                 ? t("No planned duration")
-                : t("{0} planned min", i.duration_minutes)}
+                : durationLabels({ ...i, sets: i.sets ?? null }, zh).join(" · ")}
             </li>
           ))}
         </ul>
@@ -326,9 +332,12 @@ export function LessonEditor({
               </div>
             )}
             <ol className="mt-4 divide-y divide-white/20">
-              {form.items.map((item, index) => (
+              {form.items.map((item, index) => {
+                const standard = activities.find(a => a.code === item.activity_code);
+                const activityLabel = (a: ExerciseActivity) => zh ? a.name : a.name_en ?? a.name;
+                return (
                 <li key={item.item_id} className="min-w-0 py-5">
-                  <div className="grid min-w-0 gap-4 sm:grid-cols-[1fr_10rem]">
+                  <div className="grid min-w-0 gap-4 sm:grid-cols-[1fr_15rem]">
                     <label className="text-sm">
                       {t("Activity")} {index + 1}
                       <input
@@ -341,38 +350,46 @@ export function LessonEditor({
                             ...form,
                             items: form.items.map((i) =>
                               i.item_id === item.item_id
-                                ? { ...i, name: e.target.value }
+                                ? { ...i, name: e.target.value,
+                                    ...(i.match_type === "local" || i.match_type === "web"
+                                      ? {activity_code: null, intensity: null, match_type: null}
+                                      : {}) }
                                 : i,
                             ),
                           })
                         }
                       />
                     </label>
-                    <label className="text-sm">
-                      {t("Actual minutes")}
-                      <input
-                        type="number"
-                        inputMode="decimal"
-                        step="0.01"
-                        min="0"
-                        max="1440"
-                        className={lessonField}
-                        value={item.actual_minutes ?? ""}
-                        onChange={(e) =>
-                          changeActivities(
-                            form.items.map((i) =>
-                              i.item_id === item.item_id
-                                ? {
-                                    ...i,
-                                    actual_minutes: e.target.value || null,
-                                  }
-                                : i,
-                            ),
-                          )
-                        }
+                    <fieldset className="min-w-0 text-sm">
+                      <legend>{t("Total active time")}</legend>
+                      <ActiveTimeFields
+                        minutesLabel={t("Actual minutes")} secondsLabel={t("Actual seconds")}
+                        field={lessonField} value={item.actual_minutes}
+                        onChange={actual_minutes => changeActivities(
+                          form.items.map(i => i.item_id === item.item_id ? {...i, actual_minutes} : i)
+                        )}
                       />
-                    </label>
+                    </fieldset>
                   </div>
+                  {standard && <p className="mt-3 text-sm text-white/80">
+                    {item.match_type === "web" && standard.reference_url?.startsWith("https://pacompendium.com/") ? (
+                      <a href={standard.reference_url} target="_blank" rel="noreferrer" className="text-[#d8ff5d] underline underline-offset-4">
+                        {t("Online match (approximate)")}
+                      </a>
+                    ) : (
+                      <span className="text-[#d8ff5d]">
+                        {item.match_type === "local" ? t("Auto-matched") : t("Activity standard")}
+                      </span>
+                    )}
+                    {" · "}{activityLabel(standard)}
+                    {item.intensity && <>{" · "}{t(item.intensity[0].toUpperCase() + item.intensity.slice(1))}</>}
+                  </p>}
+                  {!item.activity_code && item.name.trim() && (
+                    <p className="mt-3 text-sm text-white/70">
+                      {item.match_type === "off" ? t("Energy estimate off") :
+                        t("Save to match this activity. If no match is found, select a standard below.")}
+                    </p>
+                  )}
                   <details className="mt-3 text-sm">
                     <summary className="cursor-pointer py-2 text-white/65">
                       {t("Activity notes & energy estimate (optional)")}
@@ -383,7 +400,7 @@ export function LessonEditor({
                         <select
                           className={lessonField}
                           aria-label={t("Activity standard for activity {0}", index + 1)}
-                          value={item.activity_code ?? ""}
+                          value={item.match_type === "off" ? "__off" : item.activity_code ?? ""}
                           disabled={
                             activitiesLoading || Boolean(activitiesError)
                           }
@@ -394,7 +411,8 @@ export function LessonEditor({
                                 i.item_id === item.item_id
                                   ? {
                                       ...i,
-                                      activity_code: e.target.value || null,
+                                      activity_code: e.target.value === "__off" ? null : e.target.value || null,
+                                      match_type: e.target.value === "__off" ? "off" : e.target.value ? "manual" : null,
                                       intensity: null,
                                     }
                                   : i,
@@ -403,8 +421,9 @@ export function LessonEditor({
                           }
                         >
                           <option value="">
-                            {t("Custom activity / no standard selected")}
+                            {t("Match automatically")}
                           </option>
+                          <option value="__off">{t("Energy estimate off")}</option>
                           {item.activity_code &&
                             !activities.some(
                               (a) => a.code === item.activity_code,
@@ -415,7 +434,7 @@ export function LessonEditor({
                             )}
                           {activities.map((activity) => (
                             <option key={activity.code} value={activity.code}>
-                              {activity.name}
+                              {activityLabel(activity)}
                             </option>
                           ))}
                         </select>
@@ -446,7 +465,9 @@ export function LessonEditor({
                             })
                           }
                         >
-                          <option value="">{t("Select intensity")}</option>
+                          <option value="">{standard?.default_intensity
+                            ? t("Default · {0}", t(standard.default_intensity[0].toUpperCase() + standard.default_intensity.slice(1)))
+                            : t("Select intensity")}</option>
                           {item.intensity &&
                             !activities
                               .find((a) => a.code === item.activity_code)
@@ -497,7 +518,7 @@ export function LessonEditor({
                     {t("Remove activity")} {index + 1}
                   </button>
                 </li>
-              ))}
+              )})}
             </ol>
             <button
               type="button"
@@ -590,7 +611,7 @@ export function LessonEditor({
                   <tr>
                     <th className="p-3">{t("Student")}</th>
                     <th className="p-3">{t("Attendance")}</th>
-                    <th className="p-3">{t("Minutes")}</th>
+                    <th className="p-3">{t("Total active time")}</th>
                     <th className="p-3">{t("Student note (optional)")}</th>
                   </tr>
                 </thead>
@@ -648,43 +669,40 @@ export function LessonEditor({
                             ))}
                           </select>
                         </td>
-                        <td className="min-w-32 p-3">
+                        <td className="min-w-52 p-3">
                           {partial ? (
                             <div className="space-y-2">
                               {form.items.map((item) => (
-                                <label
+                                <div
                                   key={item.item_id}
                                   className="block text-xs"
                                 >
                                   {item.name}
-                                  <input
-                                    aria-label={t("{0} minutes for {1}", item.name, label)}
-                                    type="number"
-                                    inputMode="decimal"
+                                  <ActiveTimeFields
+                                    minutesLabel={t("{0} minutes for {1}", item.name, label)}
+                                    secondsLabel={t("{0} seconds for {1}", item.name, label)}
                                     required
-                                    min="0"
-                                    max={item.actual_minutes ?? 1440}
-                                    step="0.01"
-                                    className={`${lessonField} !mt-1`}
+                                    max={Number(item.actual_minutes ?? 1440)}
+                                    field={`${lessonField} !mt-1`}
                                     value={
                                       p.items.find(
                                         (i) => i.item_id === item.item_id,
-                                      )?.minutes ?? ""
+                                      )?.minutes ?? null
                                     }
-                                    onChange={(e) =>
+                                    onChange={(minutes) =>
                                       player(index, {
                                         items: p.items.map((i) =>
                                           i.item_id === item.item_id
                                             ? {
                                                 ...i,
-                                                minutes: e.target.value || null,
+                                                minutes,
                                               }
                                             : i,
                                         ),
                                       })
                                     }
                                   />
-                                </label>
+                                </div>
                               ))}
                             </div>
                           ) : (
@@ -693,11 +711,11 @@ export function LessonEditor({
                                 ? "—"
                                 : p.status === "absent"
                                   ? "0"
-                                  : form.items.reduce(
+                                  : formatPlanDuration(form.items.reduce(
                                       (n, i) =>
                                         n + Number(i.actual_minutes || 0),
                                       0,
-                                    )}
+                                    ) * 60, zh)}
                             </span>
                           )}
                         </td>
@@ -733,10 +751,10 @@ export function LessonEditor({
           <div className="flex flex-wrap gap-3">
             <button
               type="submit"
-              disabled={!dirty}
+              disabled={!dirty && !canRematch}
               className="min-h-11 rounded-lg bg-[#d8ff5d] px-5 font-semibold text-black disabled:opacity-50"
             >
-              {busy ? t("Saving…") : t("Save draft")}
+              {busy ? t("Saving…") : !dirty && canRematch ? t("Match activities and save a new version") : t("Save draft")}
             </button>
             <button
               type="button"

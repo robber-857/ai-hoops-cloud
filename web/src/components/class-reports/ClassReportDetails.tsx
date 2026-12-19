@@ -5,8 +5,9 @@ import {
   ArrowUpRight, BookOpen, CalendarDays, ChevronDown, CircleCheck,
   ClipboardList, Clock3, Dumbbell, Flame, GraduationCap, MessageSquareText, Ruler, UserRound,
 } from "lucide-react";
-import type { ClassReport, DailyExerciseEnergy, ExerciseEnergy } from "@/services/classReports";
+import type { ClassReport, DailyExerciseEnergy, ExerciseEnergy, ExerciseEnergyItem } from "@/services/classReports";
 import { measurementBmi } from "@/lib/profile";
+import { reportDuration } from "@/lib/reportDuration";
 import styles from "./ClassRecord.module.css";
 
 export const attendanceLabels: Record<ClassReport["attendance"], string> = {
@@ -21,6 +22,36 @@ const methods: Record<string, string> = {
   youth_analogy: "Approximate match to a children’s activity reference",
   generic_met_approximation: "General activity estimate · approximation",
 };
+
+function standardName(item: ExerciseEnergyItem, isChinese: boolean) {
+  return isChinese ? item.standard_name || item.standard_name_en : item.standard_name_en || item.standard_name;
+}
+
+// Keep the lookup citation visible even when the calculation details are closed.
+export function WebActivityMatch({ item }: { item?: ExerciseEnergyItem }) {
+  const { t, isChinese } = usePlayerCopy();
+  if (item?.match_type !== "web" || item.gross_kcal === null || item.status === "not_applicable") return null;
+  const label = [t("Approximate web match"), standardName(item, isChinese)].filter(Boolean).join(" · ");
+  const url = item.lookup_url;
+  if (!url || !/^https:\/\/(?:www\.)?pacompendium\.com\//.test(url)) {
+    return <p className={styles.muted}>{label}</p>;
+  }
+  return <div className="mt-1 text-sm">
+    <a href={url} target="_blank" rel="noreferrer" title={t("View the online activity reference")} className="ui-link underline underline-offset-4">
+      {label}<ArrowUpRight size={15} aria-hidden="true" />
+    </a>
+  </div>;
+}
+
+function MatchedStandard({ item }: { item: ExerciseEnergyItem }) {
+  const { t, isChinese } = usePlayerCopy();
+  const name = standardName(item, isChinese);
+  if (!name) return null;
+  const origin = item.match_type === "web" ? t("Approximate web match")
+    : item.match_type === "manual" ? t("Coach selection") : t("Automatic match");
+  const similar = item.match_type !== "web" && item.mapping_basis === "similar_activity";
+  return <p>{origin} · <strong>{name}</strong>{similar && <> · {t("Similar activity")}</>}</p>;
+}
 
 export function ExerciseEnergySummary({ energy }: { energy?: ExerciseEnergy | DailyExerciseEnergy }) {
   const { t } = usePlayerCopy();
@@ -75,11 +106,14 @@ function participationPercent(minutes: number, classMinutes: number) {
 }
 
 export function ClassReportDetails({ report }: { report: ClassReport }) {
-  const { t } = usePlayerCopy();
+  const { t, isChinese } = usePlayerCopy();
   const { profile, items, exercise_energy: energy } = report;
   const absent = report.attendance === "absent";
   const classMinutes = items.reduce((total, item) => total + Number.parseFloat(item.actual_minutes), 0);
   const participation = absent ? null : participationPercent(Number.parseFloat(report.total_minutes), classMinutes);
+  const duration = reportDuration(report.total_minutes, isChinese);
+  const recordedUnit = duration.whole === null ? t("recorded")
+    : duration.whole === 1 ? t("recorded minute") : t("recorded minutes");
   const bmi = profile && measurementBmi(profile);
 
   return <article className={styles.record}>
@@ -100,7 +134,7 @@ export function ClassReportDetails({ report }: { report: ClassReport }) {
           </span>
         )}
         <div>
-          <p className={styles.duration}><strong>{report.total_minutes}</strong> {t("recorded minutes")}</p>
+          <p className={styles.duration}><strong>{duration.whole ?? duration.label}</strong> {recordedUnit}</p>
           <p className={styles.attendance}>
             {report.attendance === "present" ? <CircleCheck size={15} aria-hidden="true" /> : <Clock3 size={15} aria-hidden="true" />}
             {t(attendanceLabels[report.attendance])}
@@ -119,10 +153,19 @@ export function ClassReportDetails({ report }: { report: ClassReport }) {
           {absent ? <p className={styles.muted}>{t("Attendance record only. No exercise expenditure report is generated for this absence.")}</p> : (
             <ul className={styles.activityList}>{items.map((item, index) => {
               const percent = participationPercent(Number.parseFloat(item.minutes), Number.parseFloat(item.actual_minutes));
+              const attended = reportDuration(item.minutes, isChinese);
+              const total = reportDuration(item.actual_minutes, isChinese);
+              const classTime = isChinese ? `课堂总时长 ${total.label}`
+                : total.whole === null ? `${total.label} in class`
+                : `${total.whole} ${total.whole === 1 ? "class minute" : "class minutes"}`;
               return <li key={index}>
                 <div className={styles.rowTitle}><h4>{item.name}</h4>{item.intensity && <span className={styles.tag}>{t(item.intensity)} {t("intensity")}</span>}</div>
-                <p className={styles.activityMinutes}>{item.minutes} {t("minutes participated")} <span>/ {item.actual_minutes} {t("class minutes")}</span></p>
+                <p className={styles.activityMinutes}>
+                  {isChinese ? `参与 ${attended.label}` : `${attended.label} participated`}{" "}
+                  <span>/ {classTime}</span>
+                </p>
                 {percent !== null && <div className={styles.track} aria-hidden="true"><span style={{ width: `${percent}%` }} /></div>}
+                <WebActivityMatch item={energy?.items[index]} />
                 {item.notes && <p className={styles.itemNote}>{item.notes}</p>}
               </li>;
             })}</ul>
@@ -168,8 +211,9 @@ export function ClassReportDetails({ report }: { report: ClassReport }) {
                       <h4>{items[index]?.name || t("Recorded activity")}</h4>
                       <span>{item.gross_kcal !== null ? `≈ ${item.gross_kcal} kcal` : t("Not estimated")}</span>
                     </div>
+                    <MatchedStandard item={item} />
                     {item.method && <p>{t(methods[item.method] || "Activity estimate")}</p>}
-                    {item.reason && <p>{t(item.reason)}</p>}
+                    {item.reason && item.status !== "estimated" && <p>{t(item.reason)}</p>}
                     {item.source && (
                       <>
                         <p>{item.source.description}{item.source.age_group && ` · ${t("Age group")} ${item.source.age_group}`}</p>

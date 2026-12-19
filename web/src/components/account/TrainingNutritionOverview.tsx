@@ -8,7 +8,8 @@ import { meService } from "@/services/me";
 import { playerProfileService } from "@/services/playerProfile";
 import { classReportService } from "@/services/classReports";
 import { ageYears, measurementBmi, sydneyDateKey, trainingDurationLabel } from "@/lib/profile";
-import { ExerciseEnergySummary } from "@/components/class-reports/ClassReportDetails";
+import { reportDuration } from "@/lib/reportDuration";
+import { ExerciseEnergySummary, WebActivityMatch } from "@/components/class-reports/ClassReportDetails";
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : "Could not load this information.";
@@ -85,6 +86,7 @@ export function TrainingNutritionOverview({ userPublicId }: { userPublicId: stri
   const basics = profile.data?.profile;
   const currentAge = ageYears(measurement?.date_of_birth);
   const summary = today.data?.summary;
+  const duration = summary && reportDuration(summary.total_minutes, isChinese);
 
   return <div className="grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-3">
     <section className={cardClass}>
@@ -124,13 +126,21 @@ export function TrainingNutritionOverview({ userPublicId }: { userPublicId: stri
       {today.error && <ReloadNotice message={today.error} retry={today.retry}/>}
       {summary && <>
         <p className="text-xs text-white/65">{today.data?.today} {t("· Australia/Sydney")}</p>
-        {summary.published_lessons ? <>
-          <p className="text-sm">{isChinese ? `${summary.total_minutes} 分钟个人训练 · 已发布 ${summary.published_lessons} 节课` : `${summary.total_minutes} personal training minutes · ${summary.published_lessons} published ${summary.published_lessons === 1 ? "class" : "classes"}`}</p>
+        {summary.published_lessons && duration ? <>
+          <p className="text-sm">
+            {isChinese ? `${duration.label}个人训练 · 已发布 ${summary.published_lessons} 节课` : <>
+              {duration.whole === null || duration.whole === 1 ? `${duration.label} of personal training` : `${duration.whole} personal training minutes`}
+              {" · "}{summary.published_lessons} published {summary.published_lessons === 1 ? "class" : "classes"}
+            </>}
+          </p>
           <ul className="max-h-64 space-y-3 overflow-y-auto pr-1">{summary.reports.map(report => <li key={report.public_id} className="text-sm">
             <Link className="break-words font-medium underline" href={`/me/class-reports/${report.public_id}`}>{report.title}</Link>
             {report.attendance === "absent" ? <p className="mt-1 text-white/65">{t("Absent")}</p> :
               <ul className="mt-1 space-y-1 text-white/75">{report.items.map((item,index) =>
-                <li className="break-words" key={index}>{item.name} · {item.minutes} {t("minutes")}</li>)}</ul>}
+                <li className="break-words" key={index}>
+                  {item.name} · {reportDuration(item.minutes, isChinese).label}
+                  <WebActivityMatch item={report.exercise_energy?.items[index]} />
+                </li>)}</ul>}
           </li>)}</ul>
           <ExerciseEnergySummary energy={summary.exercise_energy}/>
         </> : <p className="text-sm leading-6 text-white/70">{t("Your coach has not published a class record for today. Other physical activity is not recorded here.")}</p>}

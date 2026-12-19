@@ -3,6 +3,9 @@ export type ActivityIntensity = "low" | "moderate" | "high";
 export type ExerciseActivity = {
   code: string;
   name: string;
+  name_en?: string;
+  reference_url?: string;
+  default_intensity?: ActivityIntensity;
   intensities: ActivityIntensity[];
 };
 export type ExerciseActivities = {
@@ -15,6 +18,7 @@ export type LessonItem = {
   actual_minutes: string | null;
   notes: string | null;
   activity_code?: string | null;
+  match_type?: "local" | "web" | "manual" | "off" | null;
   intensity?: ActivityIntensity | null;
 };
 export type LessonParticipant = {
@@ -40,7 +44,7 @@ export type CampLesson = LessonContent & {
   source_plan: {
     title: string;
     public_id: string;
-    items: { name: string; duration_minutes: number | null }[];
+    items: { name: string; duration_minutes: number | null; seconds_per_set?: number | null; sets?: number | null }[];
   };
   roster: { student_public_id: string; name: string; contact?: string | null }[];
 };
@@ -62,6 +66,10 @@ export const lessonContent = (l: CampLesson): LessonContent => ({
   participants: l.participants,
 });
 export const campLessonService = {
+  matchActivity: (name: string, template_code: string | null, signal: AbortSignal) =>
+    apiRequest<{activity: ExerciseActivity | null; web_enabled: boolean}>("/coach/exercise-activities/match", {
+      method: "POST", body: JSON.stringify({name, template_code}), signal,
+    }),
   exerciseActivities: () => apiRequest<ExerciseActivities>("/exercise-activities"),
   list: (id: string, offset = 0) =>
     apiRequest<{ items: LessonSummary[]; has_more: boolean }>(

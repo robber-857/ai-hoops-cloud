@@ -3,6 +3,7 @@ import { usePlayerCopy } from "@/components/account/playerCopy";
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, Dumbbell, UsersRound } from "lucide-react";
 import { templateDisplayName } from "@/lib/templateLanguage";
+import { durationLabels } from "@/lib/planDuration";
 import type { CampPlan } from "@/services/campPlans";
 export const focusLabels: Record<string, string> = {
   fitness: "Fitness foundations",
@@ -45,8 +46,10 @@ export function PlanDetails({ plan }: { plan: CampPlan }) {
         {plan.items.map((item, index) => {
           const workload = [
             item.sets && `${item.sets} ${item.sets === 1 ? t("set") : t("sets")}`,
-            item.reps && `${item.reps} ${item.reps === 1 ? t("rep") : t("reps")}`,
-            item.duration_minutes && `${item.duration_minutes} ${isChinese ? "分钟" : "min"}`,
+            item.reps && (isChinese
+              ? `每组 ${item.reps} 次`
+              : `${item.reps} ${item.reps === 1 ? "rep" : "reps"} per set`),
+            ...durationLabels(item, isChinese),
           ].filter(Boolean);
           const assessmentHref = item.template_code && ["training", "shooting", "dribbling"].includes(item.analysis_type ?? "")
             ? `/pose-2d/${item.analysis_type}?templateCode=${encodeURIComponent(item.template_code)}&classId=${encodeURIComponent(plan.class_public_id)}`

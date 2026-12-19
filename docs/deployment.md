@@ -26,6 +26,7 @@ Required backend settings include:
 - `UPLOAD_VIDEO_BUCKET=user-videos` and `TEMPLATE_VIDEO_BUCKET=template-videos`, unless the existing project explicitly uses different buckets.
 - For class videos, configure backend-only `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` and create the private bucket named by `CLASS_VIDEO_BUCKET` (default `class-videos`). Allow MP4 and WebM up to 50 MB. Keep service credentials out of frontend variables. The analysis-video upload flow still uses its existing bucket.
 - For AI Coach, configure backend-only `TRAINING_ASSISTANT_OPENAI_API_KEY`. The default `TRAINING_ASSISTANT_MODEL` is `gpt-6-luna`. The Luna request uses reasoning effort `none` to reserve the 850-token output budget for the answer and its structured fields.
+- Optional activity searches reuse the same backend key and model. `ACTIVITY_WEB_LOOKUP_ENABLED` defaults to `true`. Set it to `false` to disable billable searches without changing AI Coach. See [timed plans and exercise matching](training-activity-estimates.md) for privacy, limits, sources and verification.
 - From `server/`, run `python -m tools.eval_training_assistant` for the offline coaching checks. Run `python -m tools.eval_training_assistant --live` with the service's existing Luna access to check real replies against the same synthetic cases. The live run sends up to five billable requests and does not read student records.
 
 `SESSION_COOKIE_SECUR` is a typo and does not set the Secure flag. `APP_ENV=production` does not automatically change cookie settings.
@@ -104,7 +105,7 @@ Publish the five missing Training `v2` defaults and the specific front narrow cr
 6. Coordinate the targeted Training and Dribbling template publication with the frontend release. Check all 17 templates, an older saved report, and the [student workspace acceptance cases](student-workspace-development.md#验收用例).
 7. Use an approved test class and test player for real email registration, private upload, signed playback, coach feedback and AI smoke testing. Check the existing food and profile flows.
 
-The food endpoint `/api/v1/training-foods?limit=100` must return ready, 28 selected entries, zero missing foods, and the official fingerprint. `/api/v1/exercise-activities` must expose the expected nine activities and versioned estimation rules.
+The food endpoint `/api/v1/training-foods?limit=100` must return ready, 28 selected entries, zero missing foods, and the official fingerprint. The authenticated endpoint `/api/v1/exercise-activities` must expose the versioned training catalog, including `squat_jumps`, `burpees` and `box_jumps`, with a default intensity for each entry.
 
 Browser upload uses Supabase Storage with the public anon key and the existing bucket policy. Verify actual storage upload, signed playback, and API completion; synthetic API tests do not establish storage or MediaPipe inference readiness. Existing reports must still reopen with their saved snapshots.
 
