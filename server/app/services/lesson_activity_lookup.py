@@ -65,7 +65,9 @@ def web_matches_for_save(service, user, class_id, lesson_id, payload):
     ids = {p["student_public_id"] for p in row.roster}
     if row.version != payload.expected_version or ids != {str(p.student_public_id) for p in payload.participants}:
         return {}
-    items = resolve_lesson_items([i.model_dump(mode="json") for i in payload.items], row.content["items"])
+    items = resolve_lesson_items(
+        [i.model_dump(mode="json") for i in payload.items], row.content["items"], db=service.db,
+    )
     unknown = [i["name"] for i in items if not i.get("activity_code") and i.get("match_type") != "off"
                and i["actual_minutes"] is not None and float(i["actual_minutes"]) > 0]
     if not unknown or service.db.scalar(select(CampLessonRevision.id).where(

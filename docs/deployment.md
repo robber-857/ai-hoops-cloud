@@ -63,7 +63,7 @@ For upgrades from `20260503_0003`, verify all users have a nonempty phone or ema
 python -m alembic upgrade head
 ```
 
-The current head is `20261123_0017`. Migration `0017` adds player-owned AI Coach conversations and their saved turns. Migration `0016` adds report feedback and the `super_admin` role. Migration `0015` adds class invitations, join requests and class videos. Migration `0014` relaxed the profile date constraint so measurements may be taken on the date of birth. Migrate before starting the new backend. Verify the migration revision, tables and authenticated routes in addition to the `/health` liveness check.
+The current head is `20261219_0018`. Migration `0018` adds the shared `exercise_activity_aliases` table with two verified exercise names. Existing lessons and published reports are unchanged. Migration `0017` adds player-owned AI Coach conversations and their saved turns. Migration `0016` adds report feedback and the `super_admin` role. Migration `0015` adds class invitations, join requests and class videos. Migration `0014` relaxed the profile date constraint so measurements may be taken on the date of birth. Migrate before starting the new backend. Verify the migration revision, tables and authenticated routes in addition to the `/health` liveness check.
 
 After migration, provision the first system administrator from the approved existing active Admin account. With the intended database already configured in the operator's shell, run this from `server/`:
 

@@ -12,6 +12,11 @@ export type ExerciseActivities = {
   items: ExerciseActivity[];
   mapping_version: string;
 };
+export type ActivityMatch = {
+  activity: ExerciseActivity | null;
+  match_type?: "local" | "web" | null;
+  web_enabled: boolean;
+};
 export type LessonItem = {
   item_id: string;
   name: string;
@@ -67,7 +72,7 @@ export const lessonContent = (l: CampLesson): LessonContent => ({
 });
 export const campLessonService = {
   matchActivity: (name: string, template_code: string | null, signal: AbortSignal) =>
-    apiRequest<{activity: ExerciseActivity | null; web_enabled: boolean}>("/coach/exercise-activities/match", {
+    apiRequest<ActivityMatch>("/coach/exercise-activities/match", {
       method: "POST", body: JSON.stringify({name, template_code}), signal,
     }),
   exerciseActivities: () => apiRequest<ExerciseActivities>("/exercise-activities"),

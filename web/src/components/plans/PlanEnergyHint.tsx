@@ -3,15 +3,13 @@
 import { useEffect, useState } from "react";
 import { useAppLanguage } from "@/components/account/LanguagePreferenceProvider";
 import { useInterfaceText } from "@/hooks/useInterfaceText";
-import { campLessonService } from "@/services/campLessons";
+import { campLessonService, type ActivityMatch } from "@/services/campLessons";
 
 // This hint only looks up local standards. Saving a session is the boundary
 // for web searches, so incomplete names and every keystroke stay local.
 export function PlanEnergyHint({name, templateCode}: {name: string; templateCode: string | null}) {
   const label = name.trim();
-  const zh = useAppLanguage() === "zh-CN";
-  const t = useInterfaceText();
-  const [result, setResult] = useState<Awaited<ReturnType<typeof campLessonService.matchActivity>>>();
+  const [result, setResult] = useState<ActivityMatch>();
   useEffect(() => {
     setResult(undefined);
     if (!label) return;
@@ -26,12 +24,20 @@ export function PlanEnergyHint({name, templateCode}: {name: string; templateCode
     }, 450);
     return () => { window.clearTimeout(timeout); controller.abort(); };
   }, [label, templateCode]);
-  if (!result) return null;
-  const {activity, web_enabled} = result;
+  return result ? <PlanEnergyMatch {...result} /> : null;
+}
+
+export function PlanEnergyMatch({ activity, match_type, web_enabled }: ActivityMatch) {
+  const zh = useAppLanguage() === "zh-CN";
+  const t = useInterfaceText();
   const intensity = activity?.default_intensity;
+  // The plan endpoint only reads the catalog. "web" describes the original source.
+  const label = match_type === "web"
+    ? (zh ? "沿用已保存的近似匹配" : "Using a saved approximate match")
+    : (zh ? "热量估算已匹配" : "Energy match");
   return <p role="status" className="mt-2 text-sm leading-5 text-white/70">
     {activity ? <>
-      <span className="text-[#d8ff5d]">{zh ? "热量估算已匹配" : "Energy match"}</span>
+      <span className="text-[#d8ff5d]">{label}</span>
       {" · "}{zh ? activity.name : activity.name_en ?? activity.name}
       {intensity && <>{" · "}{t(intensity[0].toUpperCase() + intensity.slice(1))}</>}
       {" · "}{zh ? "可在课次中调整" : "Adjust in the session"}

@@ -12,7 +12,7 @@ from app.models.player_profile_revision import PlayerProfileRevision
 from app.models.notification import Notification
 from app.schemas.camp_lesson import LessonContent, minutes_as_seconds, seconds_as_minutes
 from app.schemas.player_profile import PlayerProfileRead
-from app.services.camp_lesson_service import CampLessonService
+from app.services.camp_lesson_service import CampLessonService, apply_shared_matches
 from app.services.display_names import staff_display_name
 from app.services.class_report_energy import aggregate_exercise_energy
 
@@ -34,7 +34,7 @@ class ClassReportService:
     def prepare(self, row):
         content = LessonContent(**row.content).model_dump(mode='json')
         from app.services.exercise_energy_service import calculate_lesson, resolve_activity
-        content['items'] = [resolve_activity(item) for item in content['items']]
+        content['items'] = apply_shared_matches(self.db, [resolve_activity(item) for item in content['items']])
         klass = self.db.get(CampClass, row.class_id)
         blockers = []
         if any(i['actual_minutes'] is None for i in content['items']):

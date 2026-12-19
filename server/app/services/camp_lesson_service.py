@@ -24,6 +24,7 @@ from app.services.camp_plan_service import CampPlanService
 from app.services.display_names import staff_display_name
 from app.services.exercise_energy_service import resolve_activity
 from app.services.activity_catalog import ACTIVITIES, normalize_name
+from app.services.shared_activity_catalog import shared_matches
 
 
 def _initial_lesson_items(plan: CampPlan) -> list[dict]:
@@ -53,7 +54,21 @@ def _initial_lesson_items(plan: CampPlan) -> list[dict]:
     return items
 
 
-def resolve_lesson_items(items, previous, web_matches=None):
+def apply_shared_matches(db, items, verified=None):
+    """Fill only unresolved activities and keep the web attribution on reuse."""
+    missing = [item for item in items if not item.get("activity_code") and item.get("match_type") != "off"]
+    if not missing:
+        return items
+    matches = shared_matches(db, (i["name"] for i in missing), verified) if db is not None else verified
+    if matches:
+        for item in missing:
+            code = matches.get(normalize_name(item["name"]))
+            if code in ACTIVITIES:
+                item.update(resolve_activity(dict(item, activity_code=code, match_type="web")))
+    return items
+
+
+def resolve_lesson_items(items, previous, web_matches=None, *, db=None):
     """Never accept a client-supplied web attribution or a stale automatic match."""
     saved = {i["item_id"]: i for i in previous}
     resolved = []
@@ -73,13 +88,8 @@ def resolve_lesson_items(items, previous, web_matches=None):
             item = dict(item, match_type="manual")
         else:
             item = dict(item, match_type=None)
-        item = resolve_activity(item)
-        if web_matches and not item.get("activity_code"):
-            code = web_matches.get(normalize_name(item["name"]))
-            if code in ACTIVITIES:
-                item = resolve_activity(dict(item, activity_code=code, match_type="web"))
-        resolved.append(item)
-    return resolved
+        resolved.append(resolve_activity(item))
+    return apply_shared_matches(db, resolved, web_matches)
 
 
 class CampLessonService:
@@ -185,7 +195,7 @@ class CampLessonService:
             dict(student_public_id=str(s.public_id), name=staff_display_name(s))
             for s in students
         ]
-        items = _initial_lesson_items(plan)
+        items = apply_shared_matches(self.db, _initial_lesson_items(plan))
         participants = [
             dict(
                 student_public_id=s["student_public_id"],
@@ -278,7 +288,9 @@ class CampLessonService:
         content = payload.model_dump(
             mode="json", include=set(LessonContent.model_fields)
         )
-        content["items"] = resolve_lesson_items(content["items"], row.content["items"], web_matches)
+        content["items"] = resolve_lesson_items(
+            content["items"], row.content["items"], web_matches, db=self.db,
+        )
         row.content = content
         row.held_on = payload.held_on
         row.version += 1

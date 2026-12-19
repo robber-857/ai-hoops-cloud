@@ -27,12 +27,20 @@ class ActivityName(BaseModel):
 
 
 @router.post('/coach/exercise-activities/match')
-def match_exercise(payload: ActivityName, user=Depends(require_roles(UserRole.coach, UserRole.admin))):
-    # While typing, only consult the local catalog. A saved session can use web search.
-    from app.services.activity_catalog import match_activity
+def match_exercise(payload: ActivityName, user=Depends(require_roles(UserRole.coach, UserRole.admin)),
+                   db: Session = Depends(get_db)):
+    # Typing consults the built-in and shared catalogs only.
+    from app.services.activity_catalog import match_activity, normalize_name
     from app.services.exercise_energy_service import activity_label
+    from app.services.shared_activity_catalog import shared_matches
     code = match_activity(payload.name, payload.template_code)
+    match_type = "local" if code else None
+    if not code:
+        code = shared_matches(db, [payload.name]).get(normalize_name(payload.name))
+        if code:
+            match_type = "web"
     return dict(activity=activity_label(code) if code else None,
+                match_type=match_type,
                 web_enabled=bool(settings.activity_web_lookup_enabled and settings.training_assistant_api_key))
 
 
