@@ -96,6 +96,10 @@ class CampPlanService:
     def create(self, user, class_public_id, payload: PlanCreate):
         klass = self._class(user, class_public_id)
         original = payload.model_dump(mode="json")
+        # A retry of a pre-timer request must still match its stored payload.
+        for item in original["items"]:
+            if item["seconds_per_set"] is None:
+                item.pop("seconds_per_set")
         existing = self.db.scalar(
             select(CampPlan).where(CampPlan.public_id == payload.request_id)
         )

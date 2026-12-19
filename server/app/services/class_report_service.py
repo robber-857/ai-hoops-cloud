@@ -10,11 +10,16 @@ from app.models.camp_class import CampClass
 from app.models.user import User
 from app.models.player_profile_revision import PlayerProfileRevision
 from app.models.notification import Notification
-from app.schemas.camp_lesson import LessonContent
+from app.schemas.camp_lesson import LessonContent, minutes_as_seconds, seconds_as_minutes
 from app.schemas.player_profile import PlayerProfileRead
 from app.services.camp_lesson_service import CampLessonService
 from app.services.display_names import staff_display_name
 from app.services.class_report_energy import aggregate_exercise_energy
+
+def _total_minutes(values):
+    seconds = sum((minutes_as_seconds(Decimal(v or "0")) for v in values), Decimal(0))
+    return format(seconds_as_minutes(seconds).normalize(), "f")
+
 
 class ClassReportService:
     def __init__(self, db):
@@ -28,6 +33,8 @@ class ClassReportService:
 
     def prepare(self, row):
         content = LessonContent(**row.content).model_dump(mode='json')
+        from app.services.exercise_energy_service import calculate_lesson, resolve_activity
+        content['items'] = [resolve_activity(item) for item in content['items']]
         klass = self.db.get(CampClass, row.class_id)
         blockers = []
         if any(i['actual_minutes'] is None for i in content['items']):
@@ -52,7 +59,6 @@ class ClassReportService:
             ).order_by(PlayerProfileRevision.measured_on.desc(), PlayerProfileRevision.created_at.desc(), PlayerProfileRevision.id.desc()).limit(1))
             minutes = {i['item_id']: i['minutes'] for i in person['items']}
             frozen_profile = PlayerProfileRead.model_validate(profile).model_dump(mode='json') if profile else None
-            from app.services.exercise_energy_service import calculate_lesson
             exercise_energy = calculate_lesson(
                 [dict(i, minutes=minutes[i['item_id']]) for i in content['items']],
                 frozen_profile, row.held_on,
@@ -68,7 +74,7 @@ class ClassReportService:
                 student_name=name, attendance=person['status'],
                 report_kind='attendance_only' if person['status']=='absent' else 'training_record',
                 items=[dict(name=i['name'], actual_minutes=i['actual_minutes'], minutes=minutes[i['item_id']], notes=i['notes'], activity_code=i['activity_code'], intensity=i['intensity']) for i in content['items']],
-                total_minutes=str(sum((Decimal(v or '0') for v in minutes.values()), Decimal(0))),
+                total_minutes=_total_minutes(minutes.values()),
                 notes=person['notes'], lesson_notes=content['notes'],
                 profile=frozen_profile,
                 profile_status='recorded' if profile else 'missing_at_lesson_date',
@@ -183,7 +189,7 @@ class ClassReportService:
             held_on=held_on.isoformat(), timezone='Australia/Sydney',
             published_lessons=len(reports), attended_lessons=len(reports)-absent,
             absent_lessons=absent,
-            total_minutes=str(sum((Decimal(r['total_minutes']) for r in reports), Decimal(0))),
+            total_minutes=_total_minutes(r['total_minutes'] for r in reports),
             reports=reports,
             exercise_energy=aggregate_exercise_energy(reports),
         )
