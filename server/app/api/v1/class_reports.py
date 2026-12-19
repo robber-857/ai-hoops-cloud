@@ -1,8 +1,11 @@
 from datetime import date
 from uuid import UUID
 from fastapi import APIRouter, Depends, Query
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
-from app.api.deps import get_current_user, get_db
+from app.api.deps import get_current_user, get_db, require_roles
+from app.models.enums import UserRole
+from app.core.config import settings
 from app.schemas.class_report import LessonPublish
 from app.services.class_report_service import ClassReportService
 from app.schemas.personal_energy import PersonalEnergyPreviewRequest
@@ -15,6 +18,23 @@ router=APIRouter()
 def exercise_activities(user=Depends(get_current_user)):
     from app.services.exercise_energy_service import metadata
     return metadata()
+
+
+class ActivityName(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    name: str = Field(min_length=1, max_length=120)
+    template_code: str | None = Field(default=None, max_length=100)
+
+
+@router.post('/coach/exercise-activities/match')
+def match_exercise(payload: ActivityName, user=Depends(require_roles(UserRole.coach, UserRole.admin))):
+    # While typing, only consult the local catalog. A saved session can use web search.
+    from app.services.activity_catalog import match_activity
+    from app.services.exercise_energy_service import activity_label
+    code = match_activity(payload.name, payload.template_code)
+    return dict(activity=activity_label(code) if code else None,
+                web_enabled=bool(settings.activity_web_lookup_enabled and settings.training_assistant_api_key))
+
 
 @router.get('/coach/classes/{class_id}/lessons/{lesson_id}/energy-drafts')
 def energy_drafts(class_id:UUID,lesson_id:UUID,offset:int=Query(0,ge=0),user=Depends(get_current_user),db:Session=Depends(get_db)):

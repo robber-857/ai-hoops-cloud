@@ -1,12 +1,34 @@
 from datetime import date, datetime
 from typing import Literal, Annotated
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 from uuid import UUID
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
 MAX_LESSON_MINUTES = 1440
+
+
+def seconds_as_minutes(seconds: int | Decimal) -> Decimal:
+    return (Decimal(seconds) / 60).quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP)
+
+
+def minutes_as_seconds(minutes: Decimal) -> Decimal:
+    # Recover whole seconds before summing durations or rounding kcal. A legacy
+    # hundredth of a minute may represent a genuine fraction of a second.
+    seconds = minutes * 60
+    nearest = round(seconds)
+    return Decimal(nearest) if seconds_as_minutes(nearest) == minutes else seconds
+
+
+def _valid_minutes(value: Decimal) -> Decimal:
+    # Preserve existing hundredths of a minute, and accept whole-second timers.
+    if value != value.quantize(Decimal("0.01")) and value != seconds_as_minutes(round(value * 60)):
+        raise ValueError("Use whole seconds or up to two decimal places for minutes.")
+    return value
+
+
 Minutes = Annotated[
-    Decimal, Field(ge=0, le=MAX_LESSON_MINUTES, max_digits=6, decimal_places=2)
+    Decimal, Field(ge=0, le=MAX_LESSON_MINUTES, max_digits=10, decimal_places=6),
+    AfterValidator(_valid_minutes),
 ]
 
 
@@ -15,6 +37,7 @@ class LessonItem(BaseModel):
     item_id: UUID
     name: str = Field(min_length=1, max_length=120)
     activity_code: str | None = Field(default=None, min_length=1, max_length=80)
+    match_type: Literal["local", "web", "manual", "off"] | None = None
     intensity: Literal['low', 'moderate', 'high'] | None = None
     actual_minutes: Minutes | None = None
     notes: str | None = Field(default=None, max_length=1000)
@@ -53,7 +76,7 @@ class LessonContent(BaseModel):
         if len(set(people)) != len(people):
             raise ValueError("Players must be unique.")
         actual = {i.item_id: i.actual_minutes for i in self.items}
-        if sum(v or 0 for v in actual.values()) > MAX_LESSON_MINUTES:
+        if sum(minutes_as_seconds(v) for v in actual.values() if v) > MAX_LESSON_MINUTES * 60:
             raise ValueError(f"Total actual minutes cannot exceed {MAX_LESSON_MINUTES}.")
         for person in self.participants:
             values = {i.item_id: i.minutes for i in person.items}

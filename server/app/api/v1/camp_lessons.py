@@ -11,6 +11,7 @@ from app.schemas.camp_lesson import (
     LessonHistory,
 )
 from app.services.camp_lesson_service import CampLessonService
+from app.services.lesson_activity_lookup import web_matches_for_save
 
 router = APIRouter(prefix="/coach/classes/{class_id}/lessons")
 
@@ -54,7 +55,9 @@ def update(
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    return CampLessonService(db).update(user, class_id, lesson_id, payload)
+    service = CampLessonService(db)
+    matches = web_matches_for_save(service, user, class_id, lesson_id, payload)
+    return service.update(user, class_id, lesson_id, payload, web_matches=matches)
 
 
 @router.get("/{lesson_id}/history", response_model=LessonHistory)

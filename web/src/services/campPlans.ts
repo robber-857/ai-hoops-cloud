@@ -3,7 +3,9 @@ export type PlanItem = {
   name: string;
   sets: number | null;
   reps: number | null;
+  /** Total active minutes, including all sets. Older plans only have this field. */
   duration_minutes: number | null;
+  seconds_per_set?: number | null;
   instructions: string | null;
   template_code: string | null;
   analysis_type?: string | null;

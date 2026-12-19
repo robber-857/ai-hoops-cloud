@@ -2,24 +2,41 @@
 from copy import deepcopy
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP, localcontext
-import json
-from pathlib import Path
+from app.schemas.camp_lesson import minutes_as_seconds
+from app.services.activity_catalog import ACTIVITIES as _ACTIVITIES, CONFIG as _CONFIG, match_activity
 
 
-RULE_VERSION = "course-gross-energy-2026-10-03-v1"
+RULE_VERSION = "course-gross-energy-2026-12-18-v2"
 ROUNDING_VERSION = "decimal40-sum-half-up-integer-kcal-v1"
 INTENSITY_FACTORS = {"low": Decimal("0.8"), "moderate": Decimal("1.0"), "high": Decimal("1.15")}
 AGE_GROUPS = ("6-9", "10-12", "13-15", "16-18")
-_CONFIG = json.loads((Path(__file__).resolve().parents[1] / "config" / "exercise_activities.json").read_text(encoding="utf-8"))
 MAPPING_VERSION = _CONFIG["mapping_version"]
-_ACTIVITIES = {entry["code"]: entry for entry in _CONFIG["activities"]}
 
 
 def metadata():
     return dict(
-        items=[dict(code=entry["code"], name=entry["name"], intensities=list(entry["intensities"])) for entry in _CONFIG["activities"]],
+        items=[activity_label(code) for code in _ACTIVITIES],
         mapping_version=MAPPING_VERSION, rule_version=RULE_VERSION, basis="gross",
     )
+
+
+def activity_label(code):
+    entry = _ACTIVITIES[code]
+    return dict(code=code, name=entry["name"], name_en=entry["name_en"],
+                reference_url=entry["generic"]["url"],
+                default_intensity=entry["default_intensity"], intensities=list(entry["intensities"]))
+
+
+def resolve_activity(item, template_code=None):
+    """Resolve local defaults without network access or changing a published snapshot."""
+    if item.get("match_type") == "off":
+        return dict(item, activity_code=None, intensity=None)
+    explicit = item.get("activity_code")
+    code = explicit or match_activity(item.get("name", ""), template_code)
+    if code not in _ACTIVITIES:
+        return item
+    return dict(item, activity_code=code, intensity=item.get("intensity") or _ACTIVITIES[code]["default_intensity"],
+                match_type=(item.get("match_type") or "manual") if explicit else "local")
 
 
 def _date(value):
@@ -82,7 +99,7 @@ def calculate_item(activity_code, intensity, minutes, profile, held_on, *, item_
         return result
     activity = _ACTIVITIES.get(activity_code) if isinstance(activity_code, str) else None
     if activity is None:
-        return fail("unmapped_activity", "Choose a configured training activity; names are not used to infer a MET value.")
+        return fail("unmapped_activity", "No reliable activity match. The coach can select a standard in the session.")
     if intensity not in activity["intensities"]:
         return fail("missing_input" if intensity is None else "invalid_input", "Choose low, moderate or high intensity explicitly.")
     if not profile:
@@ -115,6 +132,8 @@ def calculate_item(activity_code, intensity, minutes, profile, held_on, *, item_
     youth = activity["youth"].get(intensity, activity["youth"].get("*")) if age >= 6 else None
     with localcontext() as context:
         context.prec = 40
+        seconds = minutes_as_seconds(duration)
+        inputs["active_seconds"] = _text(seconds)
         if youth is not None:
             if profile.get("sex") not in ("male", "female"):
                 return fail("missing_input", "The youth BMR formula requires the sex field; missing inputs do not trigger an adult fallback.")
@@ -128,7 +147,7 @@ def calculate_item(activity_code, intensity, minutes, profile, held_on, *, item_
                 else:
                     a, b = (Decimal("20.315"), Decimal("485.9")) if age < 10 else (Decimal("13.384"), Decimal("692.6"))
                 bmr = (a * weight + b) / Decimal(1440)
-                energy = Decimal(met_value) * bmr * duration
+                energy = Decimal(met_value) * bmr * seconds / 60
                 inputs.update(met_type="METy", met_value=met_value, bmr_kcal_per_min=_text(bmr))
                 source = deepcopy(_CONFIG["youth_source"])
                 source.update(activity_code=youth["code"].replace("X", str(group + 2)), activity_code_template=youth["code"],
@@ -140,7 +159,7 @@ def calculate_item(activity_code, intensity, minutes, profile, held_on, *, item_
             if generic is None:
                 return fail("unmapped_activity", "No suitable youth reference or sourced generic baseline is configured.")
             factor = INTENSITY_FACTORS[intensity]
-            energy = Decimal(generic["base_met"]) * Decimal("3.5") * weight / Decimal(200) * duration * factor
+            energy = Decimal(generic["base_met"]) * Decimal("3.5") * weight * seconds * factor / 12000
             inputs.update(met_type="MET", met_value=generic["base_met"], intensity_factor=_text(factor))
             source = deepcopy(_CONFIG["generic_source"])
             source.update(url=generic["url"], activity_code=generic["code"], description=generic["description"],
@@ -152,9 +171,28 @@ def calculate_item(activity_code, intensity, minutes, profile, held_on, *, item_
     return result
 
 
+def _estimate_activity(item, profile, held_on):
+    item = resolve_activity(item)
+    code = item.get("activity_code")
+    result = calculate_item(code, item.get("intensity"), item.get("minutes"), profile, held_on,
+                            item_id=item.get("item_id"))
+    result["match_type"] = item.get("match_type")
+    if result["status"] == "unmapped_activity" and item.get("match_type") == "off":
+        result["reason"] = "The coach turned off the estimate for this activity."
+    if result["status"] == "estimated":
+        activity = _ACTIVITIES[code]
+        result.update(standard_name=activity["name"], standard_name_en=activity["name_en"])
+        if item.get("match_type") == "web":
+            result["lookup_url"] = activity["generic"]["url"]
+            result["mapping_basis"] = "similar_activity"
+            result["mapping_reason"] = "A web search matched this exercise to a similar reference activity."
+            if result["method"] == "youth_mety":
+                result["method"] = "youth_analogy"
+    return result
+
+
 def calculate_lesson(items, profile, held_on):
-    estimates = [calculate_item(item.get("activity_code"), item.get("intensity"), item.get("minutes"), profile, held_on,
-                                item_id=item.get("item_id")) for item in items]
+    estimates = [_estimate_activity(item, profile, held_on) for item in items]
     known = [entry for entry in estimates if entry["status"] in ("estimated", "not_applicable")]
     missing = len(estimates) - len(known)
     with localcontext() as context:

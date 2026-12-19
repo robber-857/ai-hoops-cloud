@@ -1,74 +1,1256 @@
 {
-  "mapping_version": "exercise-activities-2026-10-03-v1",
-  "checked_on": "2026-10-03",
+  "mapping_version": "exercise-activities-2026-12-18-v2",
+  "checked_on": "2026-12-18",
   "youth_source": {
     "title": "NCCOR Youth Compendium of Physical Activities — smoothed METy",
     "url": "https://www.nccor.org/tools-youthcompendium/met-view-by-individual-category/",
     "formula_url": "https://www.nccor.org/tools-youthcompendium/how-to-use/",
-    "version": "NCCOR Youth Compendium smoothed table, checked 2026-10-03"
+    "version": "NCCOR Youth Compendium smoothed table, checked 2026-12-18"
   },
   "generic_source": {
     "title": "2024 Adult Compendium of Physical Activities — generic approximation",
-    "version": "2024 Adult Compendium, checked 2026-10-03"
+    "version": "2024 Adult Compendium, checked 2026-12-18"
+  },
+  "youth_references": {
+    "10100X": {"description": "Ball Games - Bouncing, Kicking, Dribbling Ball, Reaction Ball (Moderate Intensity)", "mety": ["6.0", "6.2", "6.3", "6.5"]},
+    "10120X": {"description": "Ball Games - Bouncing, Kicking, Dribbling Ball, Reaction Ball (Vigorous Intensity)", "mety": ["6.1", "6.3", "6.4", "6.6"]},
+    "10140X": {"description": "Dodgeball games", "mety": ["5.8", "6.0", "6.1", "6.3"]},
+    "10160X": {"description": "Active free play", "mety": ["5.7", "5.9", "6.0", "6.1"]},
+    "10180X": {"description": "Freeze tag at moderate effort", "mety": ["6.3", "6.5", "6.6", "6.7"]},
+    "10200X": {"description": "Vigorous freeze tag", "mety": ["6.4", "6.6", "6.7", "6.9"]},
+    "10220X": {"description": "Hiking", "mety": ["5.8", "6.0", "6.1", "6.2"]},
+    "10240X": {"description": "Hopscotch", "mety": ["6.3", "6.5", "6.7", "6.8"]},
+    "10260X": {"description": "Jump Rope", "mety": ["6.9", "7.1", "7.2", "7.4"]},
+    "10380X": {"description": "Obstacle course at moderate effort", "mety": ["5.9", "6.1", "6.2", "6.4"]},
+    "10400X": {"description": "Vigorous obstacle course", "mety": ["7.2", "7.4", "7.6", "7.7"]},
+    "10440X": {"description": "Tag at moderate effort", "mety": ["6.1", "6.3", "6.4", "6.6"]},
+    "10460X": {"description": "Vigorous tag", "mety": ["7.4", "7.6", "7.8", "7.9"]},
+    "10480X": {"description": "Relay", "mety": ["6.8", "6.9", "7.1", "7.3"]},
+    "10500X": {"description": "Sharks and minnows", "mety": ["5.8", "6.0", "6.1", "6.2"]},
+    "10520X": {"description": "Trampoline jumping", "mety": ["7.0", "7.1", "7.3", "7.5"]},
+    "25100X": {"description": "Fast cycling", "mety": [null, "6.5", "7.3", "8.1"]},
+    "25140X": {"description": "Self-paced cycling", "mety": ["4.6", "5.3", "5.8", "6.4"]},
+    "25160X": {"description": "Slow cycling", "mety": ["3.7", "3.9", "4.0", "4.2"]},
+    "30200X": {"description": "Calisthenics - Light", "mety": ["4.0", "4.1", "4.1", "4.2"]},
+    "30220X": {"description": "Gymnastics", "mety": ["2.7", "2.7", "2.7", "2.7"]},
+    "30240X": {"description": "Jumping Jacks", "mety": ["4.6", "4.7", "4.7", "4.8"]},
+    "30280X": {"description": "Curl-ups", "mety": ["2.4", "2.4", "2.4", "2.4"]},
+    "30300X": {"description": "Strength Exercises - Push-Ups", "mety": ["3.9", "4.0", "4.0", "4.1"]},
+    "40100X": {"description": "Dance and aerobic dance", "mety": ["3.6", "4.1", "4.5", "4.8"]},
+    "40120X": {"description": "Walking upstairs", "mety": ["4.6", "5.2", "5.8", "6.3"]},
+    "40160X": {"description": "Walking up and down stairs", "mety": ["5.5", "6.3", "7.0", "7.7"]},
+    "40180X": {"description": "Walking downstairs", "mety": ["3.0", "3.4", "3.8", "4.1"]},
+    "40200X": {"description": "Step board exercise", "mety": ["4.5", "5.2", "5.7", "6.2"]},
+    "60100X": {"description": "Fast jog", "mety": ["7.2", "7.9", "8.5", "8.8"]},
+    "60120X": {"description": "Slow jog", "mety": ["5.5", "5.9", "6.3", "6.7"]},
+    "60140X": {"description": "Self-paced jogging", "mety": ["6.8", "7.4", "7.9", "8.4"]},
+    "60380X": {"description": "Self-paced running", "mety": ["7.8", "8.5", "9.1", "9.8"]},
+    "65100X": {"description": "Basketball - Game", "mety": ["6.7", "7.0", "7.2", "7.5"]},
+    "65120X": {"description": "Basketball - Shooting And Retrieving A Basketball, Continuously, Without Stopping", "mety": ["5.9", "6.2", "6.4", "6.6"]},
+    "65140X": {"description": "Mini basketball", "mety": ["4.9", "5.0", "5.1", "5.2"]},
+    "65160X": {"description": "Bowling game", "mety": ["5.2", "5.4", "5.6", "5.7"]},
+    "65180X": {"description": "Boxing with gloves on a punching bag", "mety": ["4.9", "5.0", "5.0", "5.1"]},
+    "65200X": {"description": "Throwing and catching a ball", "mety": ["4.1", "4.1", "4.1", "4.1"]},
+    "65240X": {"description": "Handball", "mety": ["5.4", "5.6", "5.7", "5.8"]},
+    "65280X": {"description": "Juggling", "mety": ["6.2", "6.4", "6.6", "6.8"]},
+    "65300X": {"description": "Continuous kickball play", "mety": ["8.2", "8.3", "8.4", "8.6"]},
+    "65320X": {"description": "Inline skating", "mety": ["5.2", "5.2", "5.3", "5.4"]},
+    "65340X": {"description": "Skiing", "mety": ["5.6", "5.8", "6.0", "6.2"]},
+    "65460X": {"description": "Soccer cone drills", "mety": ["5.4", "5.6", "5.7", "5.8"]},
+    "65480X": {"description": "Soccer game", "mety": ["7.7", "8.1", "8.4", "8.7"]},
+    "65500X": {"description": "Table tennis", "mety": ["4.2", "4.2", "4.2", "4.2"]},
+    "65520X": {"description": "Tennis games and practice", "mety": ["6.1", "6.3", "6.5", "6.7"]},
+    "65540X": {"description": "Ultimate frisbee", "mety": ["5.6", "5.8", "5.9", "6.1"]},
+    "65560X": {"description": "Volleyball", "mety": ["5.0", "5.1", "5.2", "5.3"]},
+    "75180X": {"description": "Self-paced swimming", "mety": ["9.5", "9.1", "8.9", "8.6"]},
+    "80300X": {"description": "Brisk walking", "mety": ["4.6", "4.9", "5.1", "5.4"]},
+    "80320X": {"description": "Casual walking", "mety": ["3.6", "3.9", "4.2", "4.4"]},
+    "85100X": {"description": "Hand weights", "mety": ["3.0", "3.0", "2.9", "2.9"]},
+    "85120X": {"description": "Bench press", "mety": ["2.0", "2.0", "1.9", "1.8"]},
+    "85140X": {"description": "Leg press", "mety": ["2.6", "2.7", "2.7", "2.7"]}
+  },
+  "generic_references": {
+    "01014": {"description": "Cycling", "base_met": "7.0", "url": "https://pacompendium.com/bicycling/"},
+    "01200": {"description": "Stationary cycling", "base_met": "6.8", "url": "https://pacompendium.com/bicycling/"},
+    "01270": {"description": "Spin class", "base_met": "9.0", "url": "https://pacompendium.com/bicycling/"},
+    "02000": {"description": "Aerobics", "base_met": "7.3", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02004": {"description": "Bench step aerobics", "base_met": "7.8", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02005": {"description": "Moderate low-impact aerobic dance", "base_met": "4.8", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02008": {"description": "Boot camp obstacle training", "base_met": "5.0", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02020": {"description": "Vigorous calisthenics including burpees and battle ropes", "base_met": "7.5", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02022": {"description": "Moderate calisthenics", "base_met": "3.8", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02024": {"description": "Light calisthenics including planks", "base_met": "2.8", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02032": {"description": "Bodyweight circuit", "base_met": "6.0", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02035": {"description": "Moderate circuit session", "base_met": "5.0", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02048": {"description": "Moderate elliptical exercise", "base_met": "5.0", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02050": {"description": "Vigorous weight training", "base_met": "6.0", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02052": {"description": "Loaded squats and deadlifts", "base_met": "5.0", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02054": {"description": "Mixed resistance exercises at varying loads", "base_met": "3.5", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02056": {"description": "General bodyweight resistance", "base_met": "3.0", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02057": {"description": "High-intensity bodyweight resistance", "base_met": "6.5", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02058": {"description": "Kettlebell swing", "base_met": "9.8", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02065": {"description": "Stair machine", "base_met": "9.3", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02068": {"description": "Rope skipping exercise, general", "base_met": "11.0", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02070": {"description": "Vigorous rowing machine exercise", "base_met": "7.3", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02078": {"description": "Multidirectional shuttle runs", "base_met": "11.0", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02085": {"description": "Slide board", "base_met": "10.5", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02101": {"description": "Stretching, mild", "base_met": "2.3", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02105": {"description": "Pilates", "base_met": "2.8", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02112": {"description": "Exercise ball workout", "base_met": "2.8", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02120": {"description": "Water exercise", "base_met": "5.3", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02160": {"description": "Power yoga", "base_met": "4.0", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02175": {"description": "Yoga", "base_met": "2.3", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02210": {"description": "Interval exercise at moderate effort", "base_met": "7.0", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02214": {"description": "Vigorous intervals including Tabata and squat jumps", "base_met": "11.0", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02230": {"description": "Hula hoop", "base_met": "5.8", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02310": {"description": "Group Zumba", "base_met": "6.5", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "02340": {"description": "Sit-to-stand at 6 to 12 per minute", "base_met": "2.8", "url": "https://pacompendium.com/conditioning-exercise/"},
+    "12020": {"description": "Jogging at a comfortable pace", "base_met": "7.5", "url": "https://pacompendium.com/running/"},
+    "12025": {"description": "Jogging on the spot", "base_met": "4.8", "url": "https://pacompendium.com/running/"},
+    "12140": {"description": "Cross-country run", "base_met": "9.3", "url": "https://pacompendium.com/running/"},
+    "12145": {"description": "Self-paced running", "base_met": "10.5", "url": "https://pacompendium.com/running/"},
+    "12170": {"description": "Running upstairs", "base_met": "15.0", "url": "https://pacompendium.com/running/"},
+    "12180": {"description": "Track team running practice", "base_met": "10.0", "url": "https://pacompendium.com/running/"},
+    "15010": {"description": "Archery", "base_met": "4.3", "url": "https://pacompendium.com/sports/"},
+    "15030": {"description": "Recreational badminton", "base_met": "5.5", "url": "https://pacompendium.com/sports/"},
+    "15040": {"description": "Basketball, game (Taylor Code 490)", "base_met": "8.0", "url": "https://pacompendium.com/sports/"},
+    "15055": {"description": "General basketball", "base_met": "7.5", "url": "https://pacompendium.com/sports/"},
+    "15070": {"description": "Basketball, shooting baskets", "base_met": "5.0", "url": "https://pacompendium.com/sports/"},
+    "15072": {"description": "Basketball, drills, practice", "base_met": "9.3", "url": "https://pacompendium.com/sports/"},
+    "15090": {"description": "Bowling", "base_met": "3.0", "url": "https://pacompendium.com/sports/"},
+    "15110": {"description": "Punching bag", "base_met": "5.8", "url": "https://pacompendium.com/sports/"},
+    "15120": {"description": "Sparring in boxing", "base_met": "7.8", "url": "https://pacompendium.com/sports/"},
+    "15125": {"description": "Simulated boxing", "base_met": "9.3", "url": "https://pacompendium.com/sports/"},
+    "15135": {"description": "Children's games at moderate effort", "base_met": "5.8", "url": "https://pacompendium.com/sports/"},
+    "15150": {"description": "Cricket", "base_met": "4.8", "url": "https://pacompendium.com/sports/"},
+    "15195": {"description": "Futsal", "base_met": "7.8", "url": "https://pacompendium.com/sports/"},
+    "15200": {"description": "Fencing", "base_met": "6.0", "url": "https://pacompendium.com/sports/"},
+    "15235": {"description": "Catch with a football or baseball", "base_met": "2.5", "url": "https://pacompendium.com/sports/"},
+    "15240": {"description": "Recreational frisbee", "base_met": "3.0", "url": "https://pacompendium.com/sports/"},
+    "15250": {"description": "Ultimate frisbee", "base_met": "8.0", "url": "https://pacompendium.com/sports/"},
+    "15255": {"description": "Golf", "base_met": "4.5", "url": "https://pacompendium.com/sports/"},
+    "15300": {"description": "Gymnastics", "base_met": "3.8", "url": "https://pacompendium.com/sports/"},
+    "15330": {"description": "Team handball", "base_met": "8.0", "url": "https://pacompendium.com/sports/"},
+    "15350": {"description": "Field hockey", "base_met": "7.8", "url": "https://pacompendium.com/sports/"},
+    "15360": {"description": "Ice hockey", "base_met": "8.0", "url": "https://pacompendium.com/sports/"},
+    "15425": {"description": "Martial arts at practice pace", "base_met": "5.3", "url": "https://pacompendium.com/sports/"},
+    "15440": {"description": "Juggling", "base_met": "4.0", "url": "https://pacompendium.com/sports/"},
+    "15450": {"description": "Kickball", "base_met": "7.0", "url": "https://pacompendium.com/sports/"},
+    "15457": {"description": "Kickboxing", "base_met": "7.3", "url": "https://pacompendium.com/sports/"},
+    "15460": {"description": "Lacrosse", "base_met": "8.0", "url": "https://pacompendium.com/sports/"},
+    "15477": {"description": "Netball", "base_met": "7.0", "url": "https://pacompendium.com/sports/"},
+    "15533": {"description": "Rock climbing", "base_met": "8.0", "url": "https://pacompendium.com/sports/"},
+    "15534": {"description": "Bouldering", "base_met": "8.8", "url": "https://pacompendium.com/sports/"},
+    "15560": {"description": "Competitive rugby union", "base_met": "8.3", "url": "https://pacompendium.com/sports/"},
+    "15580": {"description": "Recreational skateboarding", "base_met": "5.0", "url": "https://pacompendium.com/sports/"},
+    "15591": {"description": "Recreational inline skating", "base_met": "7.5", "url": "https://pacompendium.com/sports/"},
+    "15610": {"description": "Recreational soccer", "base_met": "7.0", "url": "https://pacompendium.com/sports/"},
+    "15620": {"description": "Moderate baseball or softball", "base_met": "5.0", "url": "https://pacompendium.com/sports/"},
+    "15652": {"description": "Squash", "base_met": "7.3", "url": "https://pacompendium.com/sports/"},
+    "15660": {"description": "Table tennis", "base_met": "4.0", "url": "https://pacompendium.com/sports/"},
+    "15670": {"description": "Tai chi or qigong", "base_met": "3.3", "url": "https://pacompendium.com/sports/"},
+    "15675": {"description": "Moderate tennis", "base_met": "6.8", "url": "https://pacompendium.com/sports/"},
+    "15700": {"description": "Recreational trampoline", "base_met": "6.3", "url": "https://pacompendium.com/sports/"},
+    "15710": {"description": "Volleyball", "base_met": "4.0", "url": "https://pacompendium.com/sports/"},
+    "15730": {"description": "Competitive wrestling", "base_met": "6.0", "url": "https://pacompendium.com/sports/"},
+    "15733": {"description": "Track and field jumps or javelin", "base_met": "6.0", "url": "https://pacompendium.com/sports/"},
+    "15734": {"description": "Track hurdling or steeplechase", "base_met": "10.0", "url": "https://pacompendium.com/sports/"},
+    "17070": {"description": "Stair descent", "base_met": "3.5", "url": "https://pacompendium.com/walking/"},
+    "17080": {"description": "Cross-country hiking", "base_met": "6.0", "url": "https://pacompendium.com/walking/"},
+    "17131": {"description": "Stair ascent", "base_met": "6.8", "url": "https://pacompendium.com/walking/"},
+    "17138": {"description": "Stair ascent and descent", "base_met": "7.5", "url": "https://pacompendium.com/walking/"},
+    "17160": {"description": "Leisure walking", "base_met": "3.5", "url": "https://pacompendium.com/walking/"},
+    "17200": {"description": "Brisk exercise walk", "base_met": "4.8", "url": "https://pacompendium.com/walking/"},
+    "18310": {"description": "Leisure swimming", "base_met": "6.0", "url": "https://pacompendium.com/water-activities/"},
+    "19030": {"description": "Ice skating", "base_met": "7.0", "url": "https://pacompendium.com/winter-activities/"},
+    "19075": {"description": "Skiing", "base_met": "7.0", "url": "https://pacompendium.com/winter-activities/"}
   },
   "activities": [
     {
-      "code": "warmup", "name": "热身操", "intensities": ["low", "moderate", "high"],
-      "youth": {
-        "low": {"code": "30200X", "description": "Calisthenics - Light", "mety": ["4.0", "4.1", "4.1", "4.2"], "mapping_basis": "similar_activity", "reason": "Light warm-up movements are approximated by light calisthenics; teaching and rest minutes are excluded."}
-      },
-      "generic": {"code": "02024", "description": "Calisthenics (e.g., curl ups, abdominal crunches, plank), light effort", "base_met": "2.8", "url": "https://pacompendium.com/conditioning-exercise/", "mapping_basis": "similar_activity", "reason": "Warm-up uses one light-calisthenics baseline with the product intensity adjustment once; this is not a validated pediatric intensity scale."}
+      "code": "warmup", "name": "热身操", "name_en": "Warm-up",
+      "generic": "02024",
+      "generic_reason": "Light calisthenics provides a proxy for active warm-up movements.",
+      "youth": {"low":"30200X"},
+      "youth_reason": "Light calisthenics approximates the active warm-up. Exclude teaching and rest time.",
+      "default_intensity": "low",
+      "aliases": ["warming up", "warmups", "general warmup", "dynamic warmup", "warmup exercises",
+        "warmup drills", "热身", "动态热身", "热身运动", "准备活动", "热身练习", "全身热身", "暖身"]
     },
     {
-      "code": "stretching", "name": "轻柔拉伸", "intensities": ["low", "moderate", "high"], "youth": {},
-      "generic": {"code": "02101", "description": "Stretching, mild", "base_met": "2.3", "url": "https://pacompendium.com/conditioning-exercise/", "mapping_basis": "exact_activity", "reason": "No matching age-specific youth stretching entry is configured; the mild-stretching baseline is a generic approximation."}
+      "code": "stretching", "name": "轻柔拉伸", "name_en": "Gentle stretching",
+      "generic": "02101",
+      "aliases": ["stretch", "stretches", "static stretch", "static stretching", "cool down stretch",
+        "cool down stretching", "post workout stretch", "hamstring stretch", "quad stretch",
+        "calf stretch", "拉伸", "伸展", "静态拉伸", "舒缓拉伸", "放松拉伸", "拉伸放松", "全身拉伸", "课后拉伸", "小腿拉伸", "伸展运动"]
     },
     {
-      "code": "dribbling", "name": "运球与反应球训练", "intensities": ["low", "moderate", "high"],
-      "youth": {
-        "moderate": {"code": "10100X", "description": "Ball Games - Bouncing, Kicking, Dribbling Ball, Reaction Ball (Moderate Intensity)", "mety": ["6.0", "6.2", "6.3", "6.5"], "mapping_basis": "similar_activity", "reason": "Basketball dribbling drills are represented by the broader moderate-intensity ball-games entry."},
-        "high": {"code": "10120X", "description": "Ball Games - Bouncing, Kicking, Dribbling Ball, Reaction Ball (Vigorous Intensity)", "mety": ["6.1", "6.3", "6.4", "6.6"], "mapping_basis": "similar_activity", "reason": "Basketball dribbling drills are represented by the broader vigorous-intensity ball-games entry."}
-      },
-      "generic": {"code": "15072", "description": "Basketball, drills, practice", "base_met": "9.3", "url": "https://pacompendium.com/sports/", "mapping_basis": "similar_activity", "reason": "Dribbling uses the broader basketball-drills baseline when no configured age/intensity-specific youth entry applies."}
+      "code": "dribbling", "name": "运球与反应球训练", "name_en": "Dribbling and reaction ball drills",
+      "generic": "15072",
+      "generic_reason": "Dribbling uses the broader basketball-drills baseline when no configured age/intensity-specific youth entry applies.",
+      "youth": {"moderate":"10100X","high":"10120X"},
+      "youth_reason": "Basketball dribbling drills are represented by the broader ball-games category.",
+      "templates": ["dribble_front_narrow_crossover", "dribble_side_narrow_crossover", "dribble_front_onehand_oneside_height", "dribble_front_onehand_v", "dribble_side_onehand_oneside"],
+      "aliases": ["dribble", "dribbles", "dribble drill", "dribbling drills", "basketball dribble",
+        "basketball dribbling", "ball handling", "ball handling drills", "ball control drills",
+        "pound dribble", "low dribble", "high dribble", "stationary dribbling", "stationary dribble",
+        "one hand dribble", "left hand dribble", "right hand dribble", "two ball dribbling",
+        "two ball dribble", "2 ball dribble", "tennis ball dribbling", "figure 8 dribbling",
+        "figure eight dribbling", "crossover", "crossovers", "crossover dribble", "crossover dribbling",
+        "narrow crossover", "in and out dribble", "v dribble", "behind the back dribble",
+        "between the legs dribble", "hesitation dribble", "zig zag dribble", "cone dribbling",
+        "dribble around cones", "reaction ball", "reaction ball drills", "运球", "篮球运球", "控球", "反应球",
+        "球性练习", "球性", "球性训练", "拍球", "原地拍球", "原地运球", "行进间运球", "行进运球", "胯下运球", "跨下运球", "背后运球", "变向运球",
+        "体前变向", "体前变向运球", "交叉运球", "左右手运球", "单手运球", "左手运球", "右手运球", "单手单侧运球", "双球运球", "双手运球", "高运球", "低运球",
+        "高低运球", "大力运球", "绕桩运球", "运球绕桩", "绕杆运球", "之字运球", "之字形运球", "八字运球", "8字运球", "V字运球", "V型运球",
+        "Front Narrow Crossover", "Side Narrow Crossover", "Front Hip-High Dribble",
+        "Front One-Hand V Dribble", "Side One-Hand Dribble", "正面小幅度变向运球", "侧面小幅度变向运球", "正面单手髋高运球",
+        "正面单手V字运球", "侧面单手单侧运球", "正面窄距Crossover", "侧面窄距Crossover", "正面单手单侧运球hip_high", "正面单手V运球接球落点按四等分",
+        "侧面单手单侧运球落点在脚尖前方一点", "basketball handling", "basketball ball handling", "dribbling practice",
+        "weak hand dribbling", "pound dribbles", "pound dribbling", "crossover dribbles", "cross dribble",
+        "zig zag dribbling", "between legs dribble", "between the legs dribbling", "behind back dribble",
+        "behind the back dribbling", "speed dribble", "speed dribbling", "dribbling around cones",
+        "moving dribble", "绕球", "原地单手运球", "体前变向换手运球", "胯下变向", "胯下换手运球", "左右手交替运球", "绕障碍运球", "低位运球",
+        "原地低运球", "原地高运球", "全场运球", "运球跑", "双球同时运球"]
     },
     {
-      "code": "shooting", "name": "连续投篮与捡球", "intensities": ["low", "moderate", "high"],
-      "youth": {
-        "*": {"code": "65120X", "description": "Basketball - Shooting And Retrieving A Basketball, Continuously, Without Stopping", "mety": ["5.9", "6.2", "6.4", "6.6"], "mapping_basis": "exact_activity", "reason": "The youth entry has no separate intensity variants; its published value is used without an extra factor. Include only continuous active shooting/retrieval minutes."}
-      },
-      "generic": {"code": "15070", "description": "Basketball, shooting baskets", "base_met": "5.0", "url": "https://pacompendium.com/sports/", "mapping_basis": "similar_activity", "reason": "The generic shooting entry does not establish a pediatric reference for continuous shooting and retrieval."}
+      "code": "shooting", "name": "连续投篮与捡球", "name_en": "Continuous shooting and retrieval",
+      "generic": "15070",
+      "generic_reason": "The generic shooting entry does not establish a pediatric reference for continuous shooting and retrieval.",
+      "youth": {"*":"65120X"},
+      "aliases": ["basketball shooting", "shooting baskets", "basketball shots", "continuous shooting",
+        "shoot and rebound", "shoot and retrieve", "投篮", "篮球投篮", "连续投篮", "连续投篮与抢篮板", "投篮捡球", "投籃"]
     },
     {
-      "code": "basketball_game", "name": "篮球比赛", "intensities": ["low", "moderate", "high"],
-      "youth": {
-        "*": {"code": "65100X", "description": "Basketball - Game", "mety": ["6.7", "7.0", "7.2", "7.5"], "mapping_basis": "exact_activity", "reason": "The youth game entry has no separate intensity variants; use the published value without an extra factor and exclude breaks."}
-      },
-      "generic": {"code": "15040", "description": "Basketball, game (Taylor Code 490)", "base_met": "8.0", "url": "https://pacompendium.com/sports/", "mapping_basis": "exact_activity", "reason": "Adult game MET is used only as a clearly marked generic approximation outside a configured youth reference."}
+      "code": "basketball_game", "name": "篮球比赛", "name_en": "Basketball game",
+      "generic": "15040",
+      "youth": {"*":"65100X"},
+      "aliases": ["basketball match", "basketball scrimmage", "scrimmage", "scrimmages",
+        "full court game", "half court game", "practice game", "basketball 3x3", "3 on 3", "3 v 3", "3x3",
+        "3 vs 3", "5 on 5", "5 v 5", "5 vs 5", "1 v 1", "1 vs 1", "1 on 1", "2 on 2", "2 v 2", "2 vs 2",
+        "4 on 4", "4 v 4", "4 vs 4", "篮球赛", "实战对抗", "篮球对抗赛", "全场对抗", "半场对抗", "全场比赛", "半场比赛", "三对三", "五对五",
+        "一对一", "二对二", "四对四", "1对1", "2对2", "3对3", "4对4", "5对5", "篮球实战", "分组对抗", "教学比赛", "3x3 basketball",
+        "basketball 5v5", "3v3 basketball", "5v5 basketball", "1v1 basketball", "1 on 1 basketball",
+        "3 on 3 basketball", "5 on 5 basketball", "半场3v3", "全场5v5", "三人篮球", "3人篮球"]
     },
     {
-      "code": "jumping_jacks", "name": "开合跳", "intensities": ["low", "moderate", "high"],
-      "youth": {
-        "*": {"code": "30240X", "description": "Jumping Jacks", "mety": ["4.6", "4.7", "4.7", "4.8"], "mapping_basis": "exact_activity", "reason": "The youth jumping-jacks entry has no separate intensity variants; no extra factor is applied."}
-      },
-      "generic": {"code": "02020", "description": "Calisthenics (e.g., pushups, sit ups, pull-ups, jumping jacks, burpees, battling ropes), vigorous effort", "base_met": "7.5", "url": "https://pacompendium.com/conditioning-exercise/", "mapping_basis": "similar_activity", "reason": "Use one vigorous-calisthenics baseline with one product factor; this is a generic approximation, not an observed pediatric intensity scale."}
+      "code": "jumping_jacks", "name": "开合跳", "name_en": "Jumping jacks",
+      "generic": "02020",
+      "generic_reason": "Jumping jacks are one example in the vigorous calisthenics category.",
+      "youth": {"*":"30240X"},
+      "templates": ["jumping_jack_reps_front"],
+      "aliases": ["jumping jack", "star jump", "star jumps", "开合跳跃", "開合跳", "原地开合跳", "开合跳训练", "双腿开合跳"]
     },
     {
-      "code": "jump_rope", "name": "跳绳", "intensities": ["low", "moderate", "high"],
-      "youth": {
-        "*": {"code": "10260X", "description": "Jump Rope", "mety": ["6.9", "7.1", "7.2", "7.4"], "mapping_basis": "exact_activity", "reason": "The youth rope entry has no separate intensity variants; no extra factor is applied."}
-      },
-      "generic": {"code": "02068", "description": "Rope skipping exercise, general", "base_met": "11.0", "url": "https://pacompendium.com/conditioning-exercise/", "mapping_basis": "exact_activity", "reason": "General rope MET with the product factor is a generic approximation outside a configured youth reference."}
+      "code": "jump_rope", "name": "跳绳", "name_en": "Jump rope",
+      "generic": "02068",
+      "youth": {"*":"10260X"},
+      "templates": ["jump_rope_basic_front"],
+      "aliases": ["rope jump", "rope jumping", "skipping rope", "rope skipping", "jumping rope",
+        "jump ropes", "Basic Two-Foot Jump Rope", "two foot jump rope", "double unders", "double under",
+        "双脚基础跳绳", "双脚跳绳", "单人跳绳", "花式跳绳", "双摇跳绳", "跳繩", "skip rope", "jump rope drills", "single unders",
+        "speed skipping", "快速跳绳"]
     },
     {
-      "code": "pushups", "name": "俯卧撑", "intensities": ["low", "moderate", "high"],
-      "youth": {
-        "*": {"code": "30300X", "description": "Strength Exercises - Push-Ups", "mety": ["3.9", "4.0", "4.0", "4.1"], "mapping_basis": "exact_activity", "reason": "The youth push-up entry has no separate intensity variants; no extra factor is applied. MET may underestimate anaerobic activity energy cost."}
-      },
-      "generic": {"code": "02022", "description": "Calisthenics (e.g., pushups, sit ups, pull-ups, lunges), moderate effort", "base_met": "3.8", "url": "https://pacompendium.com/conditioning-exercise/", "mapping_basis": "similar_activity", "reason": "Use one moderate-calisthenics baseline with the product factor once; anaerobic exercise energy may be underestimated."}
+      "code": "pushups", "name": "俯卧撑", "name_en": "Push-ups",
+      "generic": "02022",
+      "generic_reason": "Push-ups are one example in the moderate calisthenics category.",
+      "youth": {"*":"30300X"},
+      "templates": ["pushup_reps_side"],
+      "aliases": ["push up", "press up", "press ups", "bodyweight pushups", "standard push up",
+        "standard push ups", "俯卧撑练习", "俯臥撐", "俯地挺身", "伏地挺身", "标准俯卧撑", "push ups exercise",
+        "push up exercise", "标准俯卧撑训练"]
     },
     {
-      "code": "bodyweight_squats", "name": "徒手深蹲", "intensities": ["low", "moderate", "high"], "youth": {},
-      "generic": {"code": "02056", "description": "Body weight resistance exercises (e.g., squat, lunge, push-up, crunch), general", "base_met": "3.0", "url": "https://pacompendium.com/conditioning-exercise/", "mapping_basis": "similar_activity", "reason": "No youth squat entry is configured; the general body-weight resistance baseline is a generic approximation."}
+      "code": "bodyweight_squats", "name": "徒手深蹲", "name_en": "Bodyweight squats",
+      "generic": "02056",
+      "generic_reason": "Squats use the general bodyweight resistance category.",
+      "templates": ["deep_squat_reps_side"],
+      "aliases": ["squat", "squats", "bodyweight squat", "air squat", "air squats", "deep squat",
+        "deep squats", "unweighted squat", "free squats", "深蹲", "自重深蹲", "深蹲起", "蹲起", "徒手蹲",
+        "深蹲｜徒手深蹲(侧面/重复次数)"]
+    },
+    {
+      "code": "burpees", "name": "波比跳", "name_en": "Burpees",
+      "generic": "02020",
+      "generic_reason": "Use the vigorous calisthenics category for active full-body exercise. The estimate covers work intervals only.",
+      "aliases": ["burpee", "burpee jump", "burpee jumps", "burpy", "burpies", "full burpee",
+        "burpees with push up", "chest to floor burpees", "up downs", "波比", "波比操", "波比运动", "波比蹲跳", "波比式",
+        "波比式跳跃", "波比跳跃", "立卧撑跳", "立卧撑", "立臥撐跳", "巴比跳", "搏比跳", "剥皮跳", "burpee exercise",
+        "burpee challenge", "half burpees", "half burpee", "波比式运动", "波比式训练", "波比式跳", "波比跳挑战", "波比跳训练"]
+    },
+    {
+      "code": "battle_ropes", "name": "战绳", "name_en": "Battle ropes",
+      "generic": "02020",
+      "generic_reason": "Use the vigorous calisthenics category for active full-body exercise. The estimate covers work intervals only.",
+      "aliases": ["battle rope", "battling ropes", "rope slams", "rope waves", "甩战绳", "战绳双甩", "战绳交替甩",
+        "甩绳"]
+    },
+    {
+      "code": "mountain_climbers", "name": "登山跑", "name_en": "Mountain climbers",
+      "generic": "02020",
+      "generic_reason": "Use the vigorous calisthenics category for active full-body exercise. The estimate covers work intervals only.",
+      "aliases": ["mountain climber", "mountain climbing exercise", "cross body mountain climbers", "登山者",
+        "登山者式", "登山步", "俯撑登山跑", "俯卧登山跑", "爬山跑"]
+    },
+    {
+      "code": "high_knees", "name": "原地高抬腿", "name_en": "High knees",
+      "generic": "02020",
+      "generic_reason": "Use the vigorous calisthenics category for active full-body exercise. The estimate covers work intervals only.",
+      "templates": ["high_knees_in_place_side"],
+      "aliases": ["high knee", "high knees in place", "high knee run", "high knees running",
+        "running high knees", "高抬腿", "高抬腿跑", "高抬腿原地高抬腿侧面"]
+    },
+    {
+      "code": "bear_crawls", "name": "熊爬", "name_en": "Bear crawls",
+      "generic": "02020",
+      "generic_reason": "Use the vigorous calisthenics category for active full-body exercise. The estimate covers work intervals only.",
+      "aliases": ["bear crawl", "bear walk", "bear walks", "熊爬行", "熊式爬行", "熊式行走", "熊步"]
+    },
+    {
+      "code": "squat_jumps", "name": "深蹲跳", "name_en": "Squat jumps",
+      "generic": "02057",
+      "generic_reason": "Explosive jumps use high-intensity bodyweight resistance as a proxy. Jump height, landings and recovery vary.",
+      "aliases": ["squat jump", "jump squat", "jump squats", "jumping squats", "jumping squat",
+        "squat and jump", "squat to jump", "squat jump exercise", "bodyweight squat jump",
+        "bodyweight squat jumps", "蹲跳", "跳蹲", "深蹲跳跃", "深蹲纵跳", "深蹲起跳", "深蹲跳起", "徒手深蹲跳", "半蹲跳", "跳跃深蹲",
+        "爆发深蹲跳", "跳深蹲", "squat jumps in place", "squat jumping", "jumping deep squat",
+        "jumping squats in place", "垂直深蹲跳", "深蹲爆发跳", "原地深蹲跳", "连续深蹲跳", "蹲起跳"]
+    },
+    {
+      "code": "box_jumps", "name": "跳箱", "name_en": "Box jumps",
+      "generic": "02057",
+      "generic_reason": "Explosive jumps use high-intensity bodyweight resistance as a proxy. Jump height, landings and recovery vary.",
+      "aliases": ["box jump", "jumping box", "jumping boxes", "box jumping", "jump on box",
+        "jump onto box", "plyometric box jump", "box jump overs", "box jump over", "箱跳", "跳箱子", "跳上箱",
+        "跳上跳箱", "箱上跳", "跳台", "跳台阶", "跳凳", "跳高箱", "跳箱跳", "plyo box jump", "plyo box jumps",
+        "box jumps exercise", "jump to box", "jump on the box", "连续跳箱", "双脚跳箱", "箱式跳跃", "原地跳箱", "跳上台阶"]
+    },
+    {
+      "code": "jump_lunges", "name": "弓步跳", "name_en": "Jumping lunges",
+      "generic": "02057",
+      "generic_reason": "Explosive jumps use high-intensity bodyweight resistance as a proxy. Jump height, landings and recovery vary.",
+      "aliases": ["lunge jump", "lunge jumps", "jump lunge", "jumping lunge", "split squat jump",
+        "split squat jumps", "split jump", "split jumps", "弓箭步跳", "交替弓步跳", "剪蹲跳", "分腿跳", "剪刀跳"]
+    },
+    {
+      "code": "tuck_jumps", "name": "收腹跳", "name_en": "Tuck jumps",
+      "generic": "02057",
+      "generic_reason": "Explosive jumps use high-intensity bodyweight resistance as a proxy. Jump height, landings and recovery vary.",
+      "aliases": ["tuck jump", "knee tuck jumps", "抱膝跳", "屈膝跳", "收腿跳"]
+    },
+    {
+      "code": "vertical_jumps", "name": "垂直纵跳", "name_en": "Vertical jumps",
+      "generic": "02057",
+      "generic_reason": "Explosive jumps use high-intensity bodyweight resistance as a proxy. Jump height, landings and recovery vary.",
+      "aliases": ["vertical jump", "countermovement jump", "countermovement jumps", "cmj",
+        "max vertical jump", "standing jump", "standing vertical jump", "jump and reach", "jump touches",
+        "摸高跳", "原地纵跳", "纵跳", "原地起跳", "原地摸高", "原地纵跳摸高", "助跑摸高", "助跑起跳", "跳跃摸高", "摸高"]
+    },
+    {
+      "code": "pogo_jumps", "name": "踝跳", "name_en": "Pogo jumps",
+      "generic": "02057",
+      "generic_reason": "Explosive jumps use high-intensity bodyweight resistance as a proxy. Jump height, landings and recovery vary.",
+      "aliases": ["pogo jump", "pogo hops", "ankle jumps", "ankle hops", "ankling", "连续小跳", "小跳", "直腿跳",
+        "提踵跳", "脚踝跳"]
+    },
+    {
+      "code": "lateral_jumps", "name": "侧向跳", "name_en": "Lateral jumps",
+      "generic": "02057",
+      "generic_reason": "Explosive jumps use high-intensity bodyweight resistance as a proxy. Jump height, landings and recovery vary.",
+      "aliases": ["lateral jump", "lateral bounds", "skater jump", "skater jumps", "skaters",
+        "skater hops", "lateral hops", "side to side jumps", "side jumps", "line hops", "line jumps",
+        "左右跳", "左右横跳", "侧跳", "滑冰跳", "滑雪跳", "横向跳", "横跳", "跳线", "左右跳线", "side to side hops", "side hops",
+        "lateral jump drill", "横向跨步跳"]
+    },
+    {
+      "code": "single_leg_hops", "name": "单脚跳", "name_en": "Single-leg hops",
+      "generic": "02057",
+      "generic_reason": "Explosive jumps use high-intensity bodyweight resistance as a proxy. Jump height, landings and recovery vary.",
+      "aliases": ["single leg hop", "one leg hop", "single leg jumps", "single leg jump",
+        "single leg bounds", "单腿跳", "单足跳", "单脚连续跳"]
+    },
+    {
+      "code": "plyometrics", "name": "增强式跳跃", "name_en": "Plyometric jumps",
+      "generic": "02057",
+      "generic_reason": "Explosive jumps use high-intensity bodyweight resistance as a proxy. Jump height, landings and recovery vary.",
+      "aliases": ["plyo jumps", "plyometric training", "plyometric exercises", "plyometric drills",
+        "plyos", "depth jumps", "depth jump", "drop jumps", "drop jump", "hurdle hops", "hurdle jumps",
+        "frog jumps", "frog jump", "bunny hops", "repeated jumps", "增强式训练", "增强式跳跃训练", "弹跳训练", "跳跃训练",
+        "跳深", "连续跳", "连续双脚跳", "双脚跳", "双脚连续跳", "蛙跳", "连续蛙跳", "跳栏架", "跳栏"]
+    },
+    {
+      "code": "long_jump", "name": "跳远", "name_en": "Long jump",
+      "generic": "15733",
+      "generic_reason": "The athletics category combines jumping events with different techniques and run-ups.",
+      "aliases": ["broad jump", "broad jumps", "standing long jump", "standing broad jump",
+        "standing broad jumps", "立定跳远", "连续立定跳远"]
+    },
+    {
+      "code": "high_jump", "name": "跳高", "name_en": "High jump",
+      "generic": "15733",
+      "generic_reason": "The athletics category combines jumping events with different techniques and run-ups.",
+      "aliases": ["田径跳高"]
+    },
+    {
+      "code": "triple_jump", "name": "三级跳远", "name_en": "Triple jump",
+      "generic": "15733",
+      "generic_reason": "The athletics category combines jumping events with different techniques and run-ups.",
+      "aliases": ["三级跳"]
+    },
+    {
+      "code": "hurdles", "name": "跨栏跑", "name_en": "Hurdles",
+      "generic": "15734",
+      "aliases": ["hurdling", "hurdle run", "跨栏"]
+    },
+    {
+      "code": "hiit", "name": "高强度间歇训练", "name_en": "HIIT",
+      "generic": "02210",
+      "aliases": ["interval training", "high intensity interval training", "hiit workout",
+        "hiit training", "hiit circuit", "间歇训练", "高强度间歇", "间歇式训练"]
+    },
+    {
+      "code": "tabata", "name": "塔巴塔", "name_en": "Tabata",
+      "generic": "02214",
+      "aliases": ["tabata training", "tabata intervals", "tabata workout", "塔巴塔训练", "田畑训练"]
+    },
+    {
+      "code": "bodyweight_circuit", "name": "自重循环训练", "name_en": "Bodyweight circuit",
+      "generic": "02032",
+      "aliases": ["bodyweight circuit training", "body weight circuit workout", "徒手循环训练"]
+    },
+    {
+      "code": "circuit_training", "name": "循环训练", "name_en": "Circuit training",
+      "generic": "02035",
+      "aliases": ["circuit workout", "fitness circuit", "conditioning circuit", "circuit", "体能循环",
+        "循环体能训练"]
+    },
+    {
+      "code": "shooting_drills", "name": "定点与技术投篮", "name_en": "Shooting practice",
+      "generic": "15070",
+      "youth": {"*":"65120X"},
+      "youth_reason": "The youth shooting reference includes retrieving the ball continuously. Stationary shooting may use less energy.",
+      "templates": ["shoot_front_form_close", "shoot_side_form_close"],
+      "aliases": ["form shot", "form shooting", "form shots", "jump shot", "jump shots",
+        "spot up shooting", "catch and shoot", "free throw", "free throws", "free throw shooting",
+        "3 point shooting", "3 point shots", "three pointers", "three point shooting",
+        "mid range shooting", "pull up jumper", "pull up jump shot", "set shot", "bank shots",
+        "moving shots", "shooting practice drills", "Front Form Shot", "Side Form Shot", "正面近距离定型投篮",
+        "侧面近距离定型投篮", "正面近距离Form Shot", "侧面近距离Form Shot", "定点投篮", "跳投", "接球投篮", "急停跳投", "急停投篮", "运球急停跳投",
+        "投篮姿势", "定型投篮", "原地投篮", "中投", "中距离投篮", "罚球", "罚篮", "罚球练习", "三分投篮", "三分球", "三分", "篮下投篮", "近距离投篮",
+        "spot shooting", "3 point shot", "three pointer", "free throws shooting", "free throw practice",
+        "catch and shoot drills", "midrange jumper", "step back shot", "step back jump shot",
+        "jump shooting", "floaters", "floater", "射篮", "原地单手肩上投篮", "后撤步跳投", "运球后投篮", "抛投", "半场投篮", "行进间投篮",
+        "三分球投篮", "近框投篮", "投篮练习", "投篮训练"]
+    },
+    {
+      "code": "passing", "name": "篮球传接球", "name_en": "Basketball passing",
+      "generic": "15072",
+      "youth": {"*":"65200X"},
+      "youth_reason": "Passing is approximated by youth throwing and catching. Running between passes can change the workload.",
+      "generic_reason": "Passing uses the broader basketball practice category.",
+      "aliases": ["pass", "passes", "passing drills", "bounce pass", "chest pass", "chest passes",
+        "overhead pass", "wall passing", "wall passes", "partner passing", "pass and catch",
+        "catch and pass", "two handed chest pass", "传球", "传接球", "胸前传球", "双手胸前传球", "击地传球", "长传球", "双手头上传球",
+        "对墙传球", "双人传球", "篮球传球", "接传球"]
+    },
+    {
+      "code": "layups", "name": "上篮", "name_en": "Layups",
+      "generic": "15072",
+      "generic_reason": "The basketball drills category covers a mix of active practice movements. Exclude queues and demonstrations.",
+      "aliases": ["lay up", "layup drill", "layup line", "left hand layup", "right hand layup",
+        "reverse layup", "euro step", "eurostep layup", "mikan drill", "reverse mikan",
+        "finishing drills", "finishing at the rim", "layup practice", "三步上篮", "行进间上篮", "左手上篮", "右手上篮",
+        "反手上篮", "上篮终结", "篮下终结", "欧洲步上篮", "左右手上篮", "运球上篮", "突破上篮", "全场上篮", "麦肯训练", "麦肯钻篮"]
+    },
+    {
+      "code": "rebounding", "name": "抢篮板", "name_en": "Rebounding",
+      "generic": "15072",
+      "generic_reason": "The basketball drills category covers a mix of active practice movements. Exclude queues and demonstrations.",
+      "aliases": ["rebound", "rebounds", "rebound drill", "box out", "boxing out", "box out drills",
+        "defensive rebounding", "offensive rebounding", "篮板", "篮板球", "抢篮板球", "篮板训练", "卡位", "抢板", "卡位抢篮板",
+        "篮板争抢"]
+    },
+    {
+      "code": "basketball_defense", "name": "篮球防守", "name_en": "Basketball defense",
+      "generic": "15072",
+      "generic_reason": "The basketball drills category covers a mix of active practice movements. Exclude queues and demonstrations.",
+      "aliases": ["basketball defence", "defense drill", "defensive drills", "defensive slides",
+        "defensive slide", "defensive shuffle", "defensive footwork", "closeout", "closeouts",
+        "closeout drill", "shell drill", "man to man defense", "zone defense", "防守训练", "防守脚步", "滑步防守",
+        "防守滑步", "防守横移", "防守移动", "防守步伐", "逼抢防守", "扑防", "封堵", "人盯人防守", "联防"]
+    },
+    {
+      "code": "basketball_offense", "name": "篮球进攻", "name_en": "Basketball offense",
+      "generic": "15072",
+      "generic_reason": "The basketball drills category covers a mix of active practice movements. Exclude queues and demonstrations.",
+      "aliases": ["basketball offence", "attack drills", "fast break", "fast breaks", "fast break drill",
+        "transition offense", "transition drill", "three man weave", "3 man weave", "pick and roll",
+        "give and go", "backdoor cut", "basket cuts", "post moves", "post up", "进攻训练", "快攻", "快速反击",
+        "快攻上篮", "三人快攻", "三人八字", "三人传切", "攻防转换", "挡拆", "传切配合", "切入", "空切", "背身单打", "低位进攻"]
+    },
+    {
+      "code": "basketball_footwork", "name": "篮球脚步", "name_en": "Basketball footwork",
+      "generic": "15072",
+      "generic_reason": "The basketball drills category covers a mix of active practice movements. Exclude queues and demonstrations.",
+      "aliases": ["pivot drill", "pivoting", "pivots", "jab step", "jab steps", "jump stops", "jump stop",
+        "triple threat", "drop step", "篮球步法", "篮球步伐", "转身脚步", "中枢脚练习", "试探步", "急停急起", "跳步急停", "跨步急停",
+        "三威胁"]
+    },
+    {
+      "code": "basketball_drills", "name": "篮球综合训练", "name_en": "Basketball drills",
+      "generic": "15072",
+      "aliases": ["basketball practice", "basketball training", "basketball exercises", "篮球训练", "篮球练习",
+        "篮球综合练习", "篮球基本功"]
+    },
+    {
+      "code": "basketball", "name": "篮球", "name_en": "Basketball",
+      "generic": "15055",
+      "aliases": ["打篮球"]
+    },
+    {
+      "code": "mini_basketball", "name": "小篮球比赛", "name_en": "Mini basketball",
+      "generic": "15040",
+      "youth": {"*":"65140X"},
+      "generic_reason": "The full game category approximates mini basketball outside the youth age groups.",
+      "aliases": ["mini basketball game", "小篮球"]
+    },
+    {
+      "code": "ball_games", "name": "球类游戏", "name_en": "Ball games",
+      "generic": "15135",
+      "youth": {"moderate":"10100X","high":"10120X"},
+      "generic_reason": "Use the broader children's games category for active ball play.",
+      "aliases": ["ball game", "ball skills", "球类练习"]
+    },
+    {
+      "code": "catch_throw", "name": "抛接球", "name_en": "Catch and throw",
+      "generic": "15235",
+      "youth": {"*":"65200X"},
+      "generic_reason": "Playing catch with a football or baseball approximates other types of catch.",
+      "aliases": ["throw and catch", "ball toss", "playing catch", "抛球接球", "抛接球练习"]
+    },
+    {
+      "code": "lunges", "name": "弓步蹲", "name_en": "Lunges",
+      "generic": "02056",
+      "generic_reason": "Bodyweight resistance exercise approximates the active sets. Tempo, range of motion and static holds vary.",
+      "templates": ["lunge_same_side_reps_side"],
+      "aliases": ["lunge", "bodyweight lunge", "bodyweight lunges", "same side lunge", "reverse lunge",
+        "reverse lunges", "forward lunges", "forward lunge", "walking lunges", "walking lunge",
+        "lateral lunge", "lateral lunges", "side lunge", "side lunges", "alternating lunges",
+        "split squat", "split squats", "bulgarian split squat", "bulgarian split squats", "弓步", "弓箭步",
+        "箭步蹲", "弓箭步蹲", "同侧弓步蹲", "交替弓步蹲", "前弓步", "后撤弓步", "行进箭步蹲", "侧弓步", "侧向弓步", "分腿蹲", "保加利亚分腿蹲",
+        "alternating lunge", "walking lunges exercise", "前后弓步", "后撤箭步蹲"]
+    },
+    {
+      "code": "wall_sit", "name": "靠墙静蹲", "name_en": "Wall sit",
+      "generic": "02056",
+      "generic_reason": "Bodyweight resistance exercise approximates the active sets. Tempo, range of motion and static holds vary.",
+      "templates": ["wall_sit_half_hold", "wall_sit_quarter_hold"],
+      "aliases": ["wall sits", "shallow wall sit", "wall squat", "wall squats", "wall hold",
+        "isometric squat", "静蹲", "靠墙蹲", "靠墙半蹲", "浅幅靠墙静蹲", "靠墙半蹲保持｜标准靠墙静蹲(侧面/约90°)",
+        "靠墙四分之一蹲保持｜浅靠墙静蹲(侧面/约135°)"]
+    },
+    {
+      "code": "single_leg_squat", "name": "单腿深蹲", "name_en": "Single-leg squat",
+      "generic": "02056",
+      "generic_reason": "Bodyweight resistance exercise approximates the active sets. Tempo, range of motion and static holds vary.",
+      "aliases": ["single leg squats", "pistol squat", "pistol squats", "shrimp squat", "单腿蹲", "单脚深蹲",
+        "手枪深蹲"]
+    },
+    {
+      "code": "glute_bridge", "name": "臀桥", "name_en": "Glute bridge",
+      "generic": "02056",
+      "generic_reason": "Bodyweight resistance exercise approximates the active sets. Tempo, range of motion and static holds vary.",
+      "aliases": ["bridge hold", "hip bridge", "glute bridges", "hip bridges", "single leg glute bridge",
+        "single leg bridge", "hip thrust", "hip thrusts", "单腿臀桥", "提臀桥", "臀推", "桥式"]
+    },
+    {
+      "code": "calf_raises", "name": "提踵", "name_en": "Calf raises",
+      "generic": "02056",
+      "generic_reason": "Bodyweight resistance exercise approximates the active sets. Tempo, range of motion and static holds vary.",
+      "aliases": ["calf raise", "heel raises", "standing calf raises", "single leg calf raise", "提踵练习",
+        "站姿提踵", "单腿提踵"]
+    },
+    {
+      "code": "leg_raises", "name": "仰卧举腿", "name_en": "Leg raises",
+      "generic": "02056",
+      "generic_reason": "Bodyweight resistance exercise approximates the active sets. Tempo, range of motion and static holds vary.",
+      "aliases": ["leg raise", "leg lifts", "lying leg raises", "flutter kicks", "scissor kicks", "仰卧抬腿",
+        "举腿", "剪刀腿", "仰卧交替抬腿"]
+    },
+    {
+      "code": "bodyweight_core", "name": "徒手核心训练", "name_en": "Bodyweight core exercises",
+      "generic": "02056",
+      "generic_reason": "Bodyweight resistance exercise approximates the active sets. Tempo, range of motion and static holds vary.",
+      "aliases": ["core", "core workout", "core training", "core exercises", "core strength",
+        "abs workout", "russian twist", "russian twists", "hollow hold", "hollow body hold", "v ups",
+        "v up", "bicycle crunches", "核心训练", "核心力量训练", "腰腹训练", "腹肌训练", "核心力量", "俄罗斯转体", "仰卧两头起", "两头起",
+        "卷腹转体"]
+    },
+    {
+      "code": "bodyweight_resistance", "name": "徒手力量", "name_en": "Bodyweight resistance",
+      "generic": "02056",
+      "generic_reason": "Bodyweight resistance exercise approximates the active sets. Tempo, range of motion and static holds vary.",
+      "aliases": ["bodyweight exercises", "bodyweight training", "bodyweight workout",
+        "unweighted resistance training", "徒手训练", "徒手力量训练", "自重训练", "自重抗阻训练"]
+    },
+    {
+      "code": "plank", "name": "平板支撑", "name_en": "Plank",
+      "generic": "02024",
+      "generic_reason": "Light calisthenics provides a reference for controlled core work.",
+      "templates": ["pushup_hold_high_plank"],
+      "aliases": ["planks", "front plank", "forearm plank", "high plank", "low plank", "plank hold",
+        "straight arm plank", "elbow plank", "side plank", "side planks", "reverse plank", "前臂平板支撑",
+        "直臂平板支撑", "侧平板支撑", "侧支撑", "平板撑", "棒式", "平板支撐"]
+    },
+    {
+      "code": "core_stability", "name": "核心稳定性", "name_en": "Core stability",
+      "generic": "02024",
+      "generic_reason": "Light calisthenics provides a reference for controlled core work.",
+      "aliases": ["bird dog", "bird dogs", "dead bug", "dead bugs", "superman hold", "superman exercise",
+        "核心稳定", "鸟狗式", "鸟狗", "死虫式", "死虫", "小燕飞", "超人式"]
+    },
+    {
+      "code": "crunches", "name": "卷腹", "name_en": "Crunches",
+      "generic": "02024",
+      "youth": {"*":"30280X"},
+      "generic_reason": "Light calisthenics provides a reference for controlled core work.",
+      "aliases": ["crunch", "ab crunch", "abdominal crunches", "curl up", "curl ups", "仰卧卷腹", "腹部卷腹"]
+    },
+    {
+      "code": "sit_ups", "name": "仰卧起坐", "name_en": "Sit-ups",
+      "generic": "02022",
+      "youth": {"*":"30280X"},
+      "youth_reason": "Curl-ups approximate sit-ups with a smaller range of motion.",
+      "generic_reason": "Use the moderate calisthenics category for sit-ups.",
+      "aliases": ["sit up", "full sit ups", "仰臥起坐"]
+    },
+    {
+      "code": "pushup_variants", "name": "俯卧撑变式", "name_en": "Push-up variations",
+      "generic": "02022",
+      "youth": {"*":"30300X"},
+      "youth_reason": "A standard push-up approximates modified arm positions and loads.",
+      "generic_reason": "Modified push-ups use the moderate calisthenics category.",
+      "aliases": ["incline push ups", "incline push up", "decline push ups", "decline push up",
+        "wide push ups", "diamond push ups", "diamond push up", "knee push ups", "knee push up",
+        "kneeling push ups", "wall push ups", "跪姿俯卧撑", "上斜俯卧撑", "下斜俯卧撑", "钻石俯卧撑", "宽距俯卧撑", "窄距俯卧撑"]
+    },
+    {
+      "code": "pullups", "name": "引体向上", "name_en": "Pull-ups",
+      "generic": "02022",
+      "generic_reason": "Use the moderate calisthenics category for the work portion of each set.",
+      "aliases": ["pull up", "chin up", "chin ups", "assisted pull ups", "negative pull ups", "反手引体向上",
+        "正手引体向上", "辅助引体向上", "引體向上"]
+    },
+    {
+      "code": "dips", "name": "双杠臂屈伸", "name_en": "Triceps dips",
+      "generic": "02022",
+      "generic_reason": "Use the moderate calisthenics category for the work portion of each set.",
+      "aliases": ["bench dips", "tricep dips", "parallel bar dips", "chair dips", "臂屈伸", "凳上臂屈伸", "反向臂屈伸"]
+    },
+    {
+      "code": "calisthenics", "name": "徒手体操", "name_en": "Calisthenics",
+      "generic": "02022",
+      "generic_reason": "Use the moderate calisthenics category for the work portion of each set.",
+      "aliases": ["calisthenics workout", "自重健身", "徒手健身操"]
+    },
+    {
+      "code": "single_leg_stand", "name": "单腿站立", "name_en": "Single-leg stand",
+      "generic": "02175",
+      "generic_reason": "Static standing balance uses a yoga posture proxy. An unsupported balance hold can differ from a full class.",
+      "templates": ["single_leg_stand_front"],
+      "aliases": ["single leg balance", "one leg stand", "one leg balance", "single leg stance",
+        "tree pose", "单腿站", "单脚站立", "单腿平衡", "金鸡独立", "树式"]
+    },
+    {
+      "code": "mobility", "name": "关节活动", "name_en": "Mobility drills",
+      "generic": "02024",
+      "generic_reason": "Light calisthenics approximates controlled mobility exercises.",
+      "youth": {"low":"30200X"},
+      "youth_reason": "Light calisthenics approximates controlled mobility exercises.",
+      "default_intensity": "low",
+      "aliases": ["mobility work", "mobility exercises", "dynamic stretches", "dynamic stretching",
+        "hip mobility", "ankle mobility", "arm circles", "leg swings", "inchworm", "inchworms",
+        "hip circles", "动态拉伸", "关节活动度训练", "活动度训练", "髋关节灵活性", "踝关节活动", "摆腿", "绕肩", "手臂绕环", "毛毛虫爬"]
+    },
+    {
+      "code": "bench_press", "name": "卧推", "name_en": "Bench press",
+      "generic": "02054",
+      "youth": {"*":"85120X"},
+      "generic_reason": "Use the mixed resistance category when the youth weights entry is unavailable.",
+      "aliases": ["barbell bench press", "flat bench press", "dumbbell bench press",
+        "incline bench press", "杠铃卧推", "哑铃卧推", "平板卧推", "上斜卧推"]
+    },
+    {
+      "code": "leg_press", "name": "腿举", "name_en": "Leg press",
+      "generic": "02054",
+      "youth": {"*":"85140X"},
+      "generic_reason": "Use the mixed resistance category when the youth weights entry is unavailable.",
+      "aliases": ["seated leg press", "leg press machine", "器械腿举", "坐姿腿举", "倒蹬"]
+    },
+    {
+      "code": "dumbbells", "name": "哑铃训练", "name_en": "Dumbbell exercises",
+      "generic": "02054",
+      "youth": {"*":"85100X"},
+      "generic_reason": "Use the mixed resistance category when the youth weights entry is unavailable.",
+      "aliases": ["dumbbell workout", "hand weights", "dumbbell curl", "dumbbell curls", "lateral raise",
+        "lateral raises", "dumbbell shoulder press", "哑铃", "哑铃弯举", "哑铃侧平举", "哑铃推举"]
+    },
+    {
+      "code": "weight_training", "name": "力量训练", "name_en": "Strength training",
+      "generic": "02054",
+      "generic_reason": "The mixed resistance reference combines sets at different loads and repetition counts.",
+      "aliases": ["strength workout", "resistance training", "weights", "lifting weights",
+        "weight lifting", "gym weights", "resistance bands", "resistance band training", "负重训练", "抗阻训练",
+        "重量训练", "器械训练", "弹力带训练", "肌力训练"]
+    },
+    {
+      "code": "upper_body_lifts", "name": "上肢负重训练", "name_en": "Upper body resistance",
+      "generic": "02054",
+      "generic_reason": "The mixed resistance reference combines sets at different loads and repetition counts.",
+      "aliases": ["bicep curl", "biceps curl", "bicep curls", "biceps curls", "shoulder press",
+        "overhead press", "military press", "lat pulldown", "lat pulldowns", "seated row",
+        "bent over row", "dumbbell row", "barbell row", "弯举", "肩推", "推举", "高位下拉", "坐姿划船", "俯身划船", "杠铃划船",
+        "哑铃划船"]
+    },
+    {
+      "code": "lower_body_lifts", "name": "下肢负重训练", "name_en": "Lower body resistance",
+      "generic": "02054",
+      "generic_reason": "The mixed resistance reference combines sets at different loads and repetition counts.",
+      "aliases": ["leg extension", "leg extensions", "hamstring curl", "leg curls", "weighted lunges",
+        "dumbbell lunges", "腿屈伸", "腿弯举", "负重弓步蹲", "负重箭步蹲"]
+    },
+    {
+      "code": "weighted_squats", "name": "负重深蹲", "name_en": "Weighted squats",
+      "generic": "02052",
+      "aliases": ["weighted squat", "barbell squat", "barbell squats", "dumbbell squat", "goblet squat",
+        "goblet squats", "front squat", "back squat", "杠铃深蹲", "哑铃深蹲", "高脚杯深蹲", "前蹲", "颈后深蹲"]
+    },
+    {
+      "code": "deadlifts", "name": "硬拉", "name_en": "Deadlifts",
+      "generic": "02052",
+      "aliases": ["deadlift", "romanian deadlift", "romanian deadlifts", "trap bar deadlift",
+        "sumo deadlift", "rdl", "罗马尼亚硬拉", "杠铃硬拉", "六角杠硬拉"]
+    },
+    {
+      "code": "powerlifting", "name": "力量举", "name_en": "Powerlifting",
+      "generic": "02050",
+      "aliases": ["bodybuilding", "heavy weight training", "健美训练", "大重量训练"]
+    },
+    {
+      "code": "kettlebell_swings", "name": "壶铃摆动", "name_en": "Kettlebell swings",
+      "generic": "02058",
+      "aliases": ["kettlebell swing", "kb swings", "kb swing", "壶铃摇摆", "甩壶铃"]
+    },
+    {
+      "code": "sit_to_stand", "name": "坐站练习", "name_en": "Sit to stand",
+      "generic": "02340",
+      "aliases": ["chair stand", "chair squats", "坐站训练", "坐姿起立"]
+    },
+    {
+      "code": "exercise_ball", "name": "健身球训练", "name_en": "Exercise ball training",
+      "generic": "02112",
+      "aliases": ["stability ball", "fitball", "swiss ball", "瑞士球训练", "瑜伽球训练"]
+    },
+    {
+      "code": "running", "name": "跑步", "name_en": "Running",
+      "generic": "12145",
+      "youth": {"*":"60380X"},
+      "aliases": ["run", "runs", "running laps", "lap running", "distance run", "distance running",
+        "endurance run", "long distance running", "treadmill run", "treadmill running", "跑圈", "长跑", "耐力跑",
+        "绕场跑", "匀速跑", "跑步机跑步"]
+    },
+    {
+      "code": "jogging", "name": "慢跑", "name_en": "Jogging",
+      "generic": "12020",
+      "youth": {"low":"60120X","moderate":"60140X","high":"60100X"},
+      "aliases": ["jog", "jogs", "easy run", "light jog", "jogging laps", "热身慢跑", "慢跑热身", "轻松跑"]
+    },
+    {
+      "code": "jog_in_place", "name": "原地跑", "name_en": "Jogging in place",
+      "generic": "12025",
+      "aliases": ["running in place", "run in place", "jog on the spot", "jogging on the spot",
+        "running on the spot", "原地慢跑", "原地小跑"]
+    },
+    {
+      "code": "stair_running", "name": "跑楼梯", "name_en": "Stair running",
+      "generic": "12170",
+      "aliases": ["running up stairs", "stair sprints", "楼梯跑", "跑台阶"]
+    },
+    {
+      "code": "cross_country", "name": "越野跑", "name_en": "Cross-country running",
+      "generic": "12140",
+      "aliases": ["cross country run", "山地越野跑"]
+    },
+    {
+      "code": "walking", "name": "步行", "name_en": "Walking",
+      "generic": "17160",
+      "youth": {"*":"80320X"},
+      "aliases": ["walk", "casual walk", "casual walking", "walking laps", "walking on treadmill", "散步",
+        "走路", "慢走"]
+    },
+    {
+      "code": "brisk_walking", "name": "快走", "name_en": "Brisk walking",
+      "generic": "17200",
+      "youth": {"*":"80300X"},
+      "aliases": ["brisk walk", "fast walking", "power walk", "power walking", "健步走", "快速步行"]
+    },
+    {
+      "code": "hiking", "name": "徒步", "name_en": "Hiking",
+      "generic": "17080",
+      "youth": {"*":"10220X"},
+      "aliases": ["hike", "bushwalking", "徒步旅行", "远足"]
+    },
+    {
+      "code": "stair_climbing", "name": "上楼梯", "name_en": "Stair climbing",
+      "generic": "17131",
+      "youth": {"*":"40120X"},
+      "aliases": ["climbing stairs", "walking upstairs", "爬楼梯", "爬楼", "上台阶"]
+    },
+    {
+      "code": "stairs_both_ways", "name": "上下楼梯", "name_en": "Walking up and down stairs",
+      "generic": "17138",
+      "youth": {"*":"40160X"},
+      "aliases": ["上下楼", "楼梯往返"]
+    },
+    {
+      "code": "stair_descent", "name": "下楼梯", "name_en": "Walking downstairs",
+      "generic": "17070",
+      "youth": {"*":"40180X"},
+      "aliases": ["descending stairs", "下楼"]
+    },
+    {
+      "code": "step_ups", "name": "台阶踏步", "name_en": "Step-ups",
+      "generic": "02004",
+      "youth": {"*":"40200X"},
+      "aliases": ["step up", "step board", "step aerobics", "box step up", "box step ups",
+        "step exercise", "踏板操", "登阶", "踏台阶", "登箱", "上箱", "台阶训练"]
+    },
+    {
+      "code": "shuttle_runs", "name": "折返跑", "name_en": "Shuttle runs",
+      "generic": "02078",
+      "aliases": ["shuttle run", "shuttle running", "shuttle sprint", "shuttle sprints", "suicides",
+        "suicide run", "suicide runs", "line drill", "line sprints", "down and back", "beep test",
+        "bleep test", "20m shuttle run", "pacer test", "17s drill", "17s run", "折返冲刺", "往返跑", "变向折返跑",
+        "全场折返跑", "篮球折返跑", "17折", "17趟", "往返冲刺跑"]
+    },
+    {
+      "code": "sprints", "name": "冲刺跑", "name_en": "Sprints",
+      "generic": "12180",
+      "youth": {"*":"60380X"},
+      "youth_reason": "Self-paced running is a proxy for the active run. It may underestimate sprinting and anaerobic work.",
+      "generic_reason": "Track running practice approximates the effort during active runs, excluding recovery.",
+      "default_intensity": "high",
+      "aliases": ["sprint", "sprinting", "sprint drills", "sprint intervals", "interval sprints",
+        "court sprints", "full court sprint", "full court sprints", "acceleration drills",
+        "acceleration sprint", "短跑", "冲刺", "短距离冲刺", "加速跑", "全场冲刺", "全场冲刺跑", "短距离冲刺跑", "直线冲刺", "间歇冲刺"]
+    },
+    {
+      "code": "interval_runs", "name": "间歇跑", "name_en": "Interval running",
+      "generic": "12180",
+      "youth": {"*":"60380X"},
+      "youth_reason": "Self-paced running is a proxy for the active run. It may underestimate sprinting and anaerobic work.",
+      "generic_reason": "Track running practice approximates the effort during active runs, excluding recovery.",
+      "aliases": ["interval run", "fartlek", "变速跑", "间歇快跑"]
+    },
+    {
+      "code": "relay", "name": "接力跑", "name_en": "Relay",
+      "generic": "12180",
+      "youth": {"*":"10480X"},
+      "generic_reason": "Track running practice approximates a relay leg.",
+      "aliases": ["relay run", "relay race", "relay races", "relay sprints", "接力", "接力赛"]
+    },
+    {
+      "code": "lateral_shuffle", "name": "侧向滑步", "name_en": "Lateral shuffle",
+      "generic": "02078",
+      "generic_reason": "Multidirectional shuttle running approximates repeated changes of direction. Speed and spacing can differ.",
+      "aliases": ["lateral shuffles", "side shuffle", "side shuffles", "shuffle runs", "lateral running",
+        "lateral slide", "lateral slides", "lateral movement drills", "横向滑步", "横向移动", "侧滑步", "横移滑步",
+        "左右滑步", "滑步"]
+    },
+    {
+      "code": "change_of_direction", "name": "变向跑", "name_en": "Change of direction drills",
+      "generic": "02078",
+      "generic_reason": "Multidirectional shuttle running approximates repeated changes of direction. Speed and spacing can differ.",
+      "aliases": ["agility shuttle", "pro agility", "5 10 5", "5 10 5 shuttle", "agility t test",
+        "zig zag run", "zig zag running", "backpedal", "backpedaling", "backpedal sprint", "z字跑", "蛇形跑",
+        "之字跑", "折线跑", "急停变向", "后退跑", "倒退跑", "倒跑"]
+    },
+    {
+      "code": "obstacle_course", "name": "障碍跑", "name_en": "Obstacle course",
+      "generic": "02008",
+      "youth": {"moderate":"10380X","high":"10400X"},
+      "aliases": ["obstacle run", "obstacle course training", "boot camp", "bootcamp training", "障碍训练",
+        "障碍赛", "越障跑"]
+    },
+    {
+      "code": "agility_ladder", "name": "绳梯训练", "name_en": "Agility ladder",
+      "generic": "02008",
+      "youth": {"moderate":"10380X","high":"10400X"},
+      "youth_reason": "A locomotor obstacle course approximates coordinated changes of step and direction.",
+      "generic_reason": "Use an obstacle course as a proxy for moving between agility stations.",
+      "aliases": ["agility ladder drill", "agility ladder drills", "ladder drill", "ladder drills",
+        "speed ladder", "speed ladder drills", "footwork ladder", "ladder footwork", "ladder run",
+        "icky shuffle", "绳梯", "敏捷梯", "敏捷梯训练", "软梯", "软梯训练", "协调梯", "梯子步", "绳梯步法", "绳梯脚步"]
+    },
+    {
+      "code": "agility_cones", "name": "绕标志桶跑", "name_en": "Cone drills",
+      "generic": "02008",
+      "youth": {"moderate":"10380X","high":"10400X"},
+      "youth_reason": "A locomotor obstacle course approximates coordinated changes of step and direction.",
+      "generic_reason": "Use an obstacle course as a proxy for moving between agility stations.",
+      "aliases": ["cone drill", "cone runs", "cone run", "cone weave", "agility cone drills",
+        "slalom run", "绕桩跑", "绕杆跑", "绕标志盘", "绕桶跑", "绕锥跑", "绕标志物跑"]
+    },
+    {
+      "code": "agility", "name": "敏捷训练", "name_en": "Agility drills",
+      "generic": "02008",
+      "youth": {"moderate":"10380X","high":"10400X"},
+      "youth_reason": "A locomotor obstacle course approximates coordinated changes of step and direction.",
+      "generic_reason": "Use an obstacle course as a proxy for moving between agility stations.",
+      "aliases": ["agility training", "speed and agility", "agility work", "footwork", "footwork drills",
+        "quick feet", "fast feet", "quick feet drills", "coordination drills", "灵敏性训练", "灵敏训练", "敏捷性训练",
+        "协调性训练", "协调训练", "脚步训练", "快速脚步", "小碎步", "碎步", "原地小碎步", "步伐训练"]
+    },
+    {
+      "code": "cycling", "name": "骑自行车", "name_en": "Cycling",
+      "generic": "01014",
+      "youth": {"low":"25160X","moderate":"25140X","high":"25100X"},
+      "aliases": ["bike ride", "bike riding", "bicycle ride", "biking", "bicycling", "riding a bike",
+        "骑行", "自行车", "单车"]
+    },
+    {
+      "code": "stationary_bike", "name": "固定单车", "name_en": "Stationary cycling",
+      "generic": "01200",
+      "aliases": ["exercise bike", "indoor cycling", "indoor bike", "健身单车", "室内骑行", "健身车"]
+    },
+    {
+      "code": "spinning", "name": "动感单车", "name_en": "Spin class",
+      "generic": "01270",
+      "aliases": ["spin bike", "rpm class"]
+    },
+    {
+      "code": "stair_machine", "name": "爬楼机", "name_en": "Stair machine",
+      "generic": "02065",
+      "aliases": ["stairmaster", "stepmill", "stair treadmill", "登阶机", "楼梯机"]
+    },
+    {
+      "code": "rowing_machine", "name": "划船机", "name_en": "Rowing machine",
+      "generic": "02070",
+      "aliases": ["rowing ergometer", "rowing erg", "rower", "indoor rowing", "erg rowing", "室内划船", "划船器"]
+    },
+    {
+      "code": "elliptical", "name": "椭圆机", "name_en": "Elliptical",
+      "generic": "02048",
+      "aliases": ["elliptical trainer", "cross trainer", "椭圆仪"]
+    },
+    {
+      "code": "slide_board", "name": "滑板侧滑", "name_en": "Slide board",
+      "generic": "02085",
+      "aliases": ["slideboard training", "slide board workout", "滑行板", "侧滑板"]
+    },
+    {
+      "code": "swimming", "name": "游泳", "name_en": "Swimming",
+      "generic": "18310",
+      "youth": {"*":"75180X"},
+      "generic_reason": "Leisure swimming approximates swimming at an unspecified pace. Lap training can use more energy.",
+      "aliases": ["swim", "swimming laps", "lap swimming", "游泳训练"]
+    },
+    {
+      "code": "water_exercise", "name": "水中有氧", "name_en": "Water aerobics",
+      "generic": "02120",
+      "aliases": ["aquarobics", "aqua fitness", "水中健身操", "水中运动"]
+    },
+    {
+      "code": "aerobics", "name": "有氧操", "name_en": "Aerobics",
+      "generic": "02000",
+      "aliases": ["aerobic exercise", "aerobic workout", "健美操"]
+    },
+    {
+      "code": "aerobic_dance", "name": "有氧舞蹈", "name_en": "Aerobic dance",
+      "generic": "02005",
+      "youth": {"*":"40100X"},
+      "aliases": ["dance", "dancing", "舞蹈", "跳舞"]
+    },
+    {
+      "code": "zumba", "name": "尊巴", "name_en": "Zumba",
+      "generic": "02310",
+      "aliases": ["zumba class", "尊巴舞"]
+    },
+    {
+      "code": "pilates", "name": "普拉提", "name_en": "Pilates",
+      "generic": "02105",
+      "aliases": ["pilates class", "普拉提训练"]
+    },
+    {
+      "code": "yoga", "name": "瑜伽", "name_en": "Yoga",
+      "generic": "02175",
+      "aliases": ["yoga class", "yoga flow", "瑜伽课"]
+    },
+    {
+      "code": "power_yoga", "name": "力量瑜伽", "name_en": "Power yoga",
+      "generic": "02160",
+      "aliases": ["力量瑜伽课"]
+    },
+    {
+      "code": "tai_chi", "name": "太极拳", "name_en": "Tai chi",
+      "generic": "15670",
+      "aliases": ["tai chi chuan", "taiji", "qi gong", "太极", "气功"]
+    },
+    {
+      "code": "hula_hoop", "name": "呼啦圈", "name_en": "Hula hoop",
+      "generic": "02230",
+      "aliases": ["hooping", "hula hooping", "转呼啦圈"]
+    },
+    {
+      "code": "freeze_tag", "name": "冰冻抓人", "name_en": "Freeze tag",
+      "generic": "15135",
+      "youth": {"moderate":"10180X","high":"10200X"},
+      "generic_reason": "Active children's games approximate the running portions of freeze tag.",
+      "aliases": ["zone tag", "冰冻人", "冰冻捉人", "冰冻游戏"]
+    },
+    {
+      "code": "tag", "name": "追逐游戏", "name_en": "Tag",
+      "generic": "15135",
+      "youth": {"moderate":"10440X","high":"10460X"},
+      "generic_reason": "Active children's games approximate a running game of tag.",
+      "aliases": ["playing tag", "tag game", "抓人游戏", "捉人游戏", "追逐跑"]
+    },
+    {
+      "code": "free_play", "name": "自由活动游戏", "name_en": "Active free play",
+      "generic": "15135",
+      "youth": {"*":"10160X"},
+      "generic_reason": "Active children's games provide a broader category for this group activity.",
+      "aliases": ["自由游戏"]
+    },
+    {
+      "code": "dodgeball", "name": "躲避球", "name_en": "Dodgeball",
+      "generic": "15135",
+      "youth": {"*":"10140X"},
+      "generic_reason": "Active children's games provide a broader category for this group activity.",
+      "aliases": ["dodgeball game", "躲球游戏"]
+    },
+    {
+      "code": "hopscotch", "name": "跳房子", "name_en": "Hopscotch",
+      "generic": "15135",
+      "youth": {"*":"10240X"},
+      "generic_reason": "Active children's games provide a broader category for this group activity.",
+      "aliases": ["hopscotch game", "跳格子"]
+    },
+    {
+      "code": "sharks_minnows", "name": "鲨鱼抓小鱼", "name_en": "Sharks and minnows",
+      "generic": "15135",
+      "youth": {"*":"10500X"},
+      "generic_reason": "Active children's games provide a broader category for this group activity.",
+      "aliases": ["鲨鱼和小鱼", "鲨鱼与小鱼"]
+    },
+    {
+      "code": "trampoline", "name": "蹦床", "name_en": "Trampoline",
+      "generic": "15700",
+      "youth": {"*":"10520X"},
+      "aliases": ["trampolining", "trampoline jumps", "蹦床跳"]
+    },
+    {
+      "code": "gymnastics", "name": "体操", "name_en": "Gymnastics",
+      "generic": "15300",
+      "youth": {"*":"30220X"},
+      "aliases": ["gymnastics practice", "艺术体操", "竞技体操"]
+    },
+    {
+      "code": "boxing_bag", "name": "拳击打沙袋", "name_en": "Punching bag",
+      "generic": "15110",
+      "youth": {"*":"65180X"},
+      "aliases": ["boxing heavy bag", "heavy bag", "punch bag", "heavy bag training", "打沙袋", "击打沙袋"]
+    },
+    {
+      "code": "boxing", "name": "拳击对练", "name_en": "Boxing sparring",
+      "generic": "15120",
+      "generic_reason": "Sparring approximates boxing drills against an opponent.",
+      "aliases": ["sparring", "boxing practice", "拳击实战", "拳击"]
+    },
+    {
+      "code": "shadow_boxing", "name": "空击", "name_en": "Shadowboxing",
+      "generic": "15125",
+      "generic_reason": "A simulated boxing round approximates active shadowboxing.",
+      "aliases": ["shadow boxing drills", "模拟拳击", "拳击空击"]
+    },
+    {
+      "code": "kickboxing", "name": "自由搏击", "name_en": "Kickboxing",
+      "generic": "15457",
+      "aliases": ["kick boxing class", "踢拳"]
+    },
+    {
+      "code": "wrestling", "name": "摔跤", "name_en": "Wrestling",
+      "generic": "15730",
+      "aliases": ["wrestling match", "摔跤比赛"]
+    },
+    {
+      "code": "martial_arts", "name": "武术练习", "name_en": "Martial arts practice",
+      "generic": "15425",
+      "aliases": ["karate", "taekwondo", "kung fu", "judo practice", "武术", "空手道", "跆拳道", "功夫", "柔道练习"]
+    },
+    {
+      "code": "fencing", "name": "击剑", "name_en": "Fencing",
+      "generic": "15200",
+      "aliases": ["fencing practice"]
+    },
+    {
+      "code": "soccer", "name": "足球", "name_en": "Soccer",
+      "generic": "15610",
+      "youth": {"*":"65480X"},
+      "aliases": ["soccer game", "football soccer", "association football", "soccer match", "足球比赛", "踢足球",
+        "足球赛"]
+    },
+    {
+      "code": "soccer_cones", "name": "足球绕桩", "name_en": "Soccer cone drills",
+      "generic": "15610",
+      "youth": {"*":"65460X"},
+      "generic_reason": "General soccer approximates ball control around cones.",
+      "aliases": ["soccer dribbling around cones", "足球绕杆", "足球带球绕桩"]
+    },
+    {
+      "code": "futsal", "name": "五人制足球", "name_en": "Futsal",
+      "generic": "15195",
+      "aliases": ["indoor soccer", "室内五人制足球"]
+    },
+    {
+      "code": "volleyball", "name": "排球", "name_en": "Volleyball",
+      "generic": "15710",
+      "youth": {"*":"65560X"},
+      "aliases": ["volleyball game", "排球比赛"]
+    },
+    {
+      "code": "tennis", "name": "网球", "name_en": "Tennis",
+      "generic": "15675",
+      "youth": {"*":"65520X"},
+      "aliases": ["tennis practice", "tennis game", "打网球"]
+    },
+    {
+      "code": "table_tennis", "name": "乒乓球", "name_en": "Table tennis",
+      "generic": "15660",
+      "youth": {"*":"65500X"},
+      "aliases": ["ping pong", "打乒乓球"]
+    },
+    {
+      "code": "badminton", "name": "羽毛球", "name_en": "Badminton",
+      "generic": "15030",
+      "aliases": ["badminton doubles", "badminton singles", "打羽毛球"]
+    },
+    {
+      "code": "squash", "name": "壁球", "name_en": "Squash",
+      "generic": "15652",
+      "aliases": ["squash game", "打壁球"]
+    },
+    {
+      "code": "handball", "name": "手球", "name_en": "Handball",
+      "generic": "15330",
+      "youth": {"*":"65240X"},
+      "aliases": ["team handball", "手球比赛"]
+    },
+    {
+      "code": "netball", "name": "无板篮球", "name_en": "Netball",
+      "generic": "15477",
+      "aliases": ["netball game", "篮网球", "英式篮球"]
+    },
+    {
+      "code": "cricket", "name": "板球", "name_en": "Cricket",
+      "generic": "15150",
+      "aliases": ["cricket practice"]
+    },
+    {
+      "code": "baseball", "name": "棒球", "name_en": "Baseball",
+      "generic": "15620",
+      "aliases": ["softball", "垒球"]
+    },
+    {
+      "code": "rugby", "name": "橄榄球", "name_en": "Rugby union",
+      "generic": "15560",
+      "aliases": ["英式橄榄球"]
+    },
+    {
+      "code": "lacrosse", "name": "长曲棍球", "name_en": "Lacrosse",
+      "generic": "15460",
+      "aliases": ["袋棍球"]
+    },
+    {
+      "code": "field_hockey", "name": "曲棍球", "name_en": "Field hockey",
+      "generic": "15350",
+      "aliases": ["草地曲棍球"]
+    },
+    {
+      "code": "ice_hockey", "name": "冰球", "name_en": "Ice hockey",
+      "generic": "15360",
+      "aliases": ["冰上曲棍球"]
+    },
+    {
+      "code": "kickball", "name": "踢垒球", "name_en": "Kickball",
+      "generic": "15450",
+      "youth": {"*":"65300X"},
+      "aliases": ["kickball game", "足垒球"]
+    },
+    {
+      "code": "frisbee", "name": "飞盘", "name_en": "Frisbee",
+      "generic": "15240",
+      "aliases": ["playing frisbee", "扔飞盘"]
+    },
+    {
+      "code": "ultimate_frisbee", "name": "极限飞盘", "name_en": "Ultimate frisbee",
+      "generic": "15250",
+      "youth": {"*":"65540X"},
+      "aliases": ["ultimate disc", "飞盘比赛"]
+    },
+    {
+      "code": "juggling", "name": "杂耍抛球", "name_en": "Juggling",
+      "generic": "15440",
+      "youth": {"*":"65280X"},
+      "aliases": ["juggling balls", "杂耍球"]
+    },
+    {
+      "code": "golf", "name": "高尔夫", "name_en": "Golf",
+      "generic": "15255",
+      "aliases": ["playing golf", "高尔夫球"]
+    },
+    {
+      "code": "archery", "name": "射箭", "name_en": "Archery",
+      "generic": "15010",
+      "aliases": ["archery practice"]
+    },
+    {
+      "code": "bowling", "name": "保龄球", "name_en": "Bowling",
+      "generic": "15090",
+      "youth": {"*":"65160X"},
+      "aliases": ["bowling game", "打保龄球"]
+    },
+    {
+      "code": "skateboarding", "name": "滑板", "name_en": "Skateboarding",
+      "generic": "15580",
+      "aliases": ["skateboard", "滑滑板"]
+    },
+    {
+      "code": "inline_skating", "name": "轮滑", "name_en": "Inline skating",
+      "generic": "15591",
+      "youth": {"*":"65320X"},
+      "aliases": ["rollerblading", "直排轮", "滑轮"]
+    },
+    {
+      "code": "ice_skating", "name": "滑冰", "name_en": "Ice skating",
+      "generic": "19030",
+      "aliases": ["溜冰"]
+    },
+    {
+      "code": "skiing", "name": "滑雪", "name_en": "Skiing",
+      "generic": "19075",
+      "youth": {"*":"65340X"},
+      "aliases": ["ski"]
+    },
+    {
+      "code": "rock_climbing", "name": "攀岩", "name_en": "Rock climbing",
+      "generic": "15533",
+      "aliases": ["rock climb", "登岩"]
+    },
+    {
+      "code": "bouldering", "name": "抱石", "name_en": "Bouldering",
+      "generic": "15534",
+      "aliases": ["攀石"]
     }
   ]
 }

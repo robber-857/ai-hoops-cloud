@@ -10,6 +10,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CoachShell } from "@/components/coach/CoachShell";
 import { PlanDetails, focusLabels } from "@/components/plans/PlanDetails";
+import { PlanEnergyHint } from "@/components/plans/PlanEnergyHint";
+import { PlanWorkload } from "@/components/plans/PlanWorkload";
+import { draftTime, planTime, type DraftTime } from "@/lib/planDuration";
 import { useAuthStore } from "@/store/authStore";
 import {
   coachService,
@@ -30,15 +33,17 @@ const field =
   "mt-2 min-h-11 w-full min-w-0 rounded-lg border border-white/25 bg-[#10141b] px-3 py-2 text-base text-white focus-visible:outline-2 focus-visible:outline-[#d8ff5d]";
 const button =
   "min-h-11 rounded-lg border border-white/30 px-4 py-2 text-sm disabled:opacity-50";
-const emptyItem = (): PlanItem => ({
+type DraftItem = Omit<PlanItem, "duration_minutes" | "seconds_per_set"> & { time: DraftTime };
+type Draft = Omit<PlanContent, "items"> & { items: DraftItem[] };
+const emptyItem = (): DraftItem => ({
   name: "",
   sets: null,
   reps: null,
-  duration_minutes: null,
+  time: draftTime(),
   instructions: null,
   template_code: null,
 });
-const empty = (): PlanContent => ({
+const empty = (): Draft => ({
   title: "",
   planned_on: new Date().toLocaleDateString("en-CA", {
     timeZone: "Australia/Sydney",
@@ -47,16 +52,19 @@ const empty = (): PlanContent => ({
   notes: null,
   items: [emptyItem()],
 });
-const content = (plan: CampPlan): PlanContent => ({
+const content = (plan: CampPlan): Draft => ({
   title: plan.title,
   planned_on: plan.planned_on,
   focus: plan.focus,
   notes: plan.notes,
-  items: plan.items.map(({ analysis_type, template_version, ...item }) => {
-    void analysis_type;
-    void template_version;
-    return item;
-  }),
+  items: plan.items.map((item) => ({
+    name: item.name,
+    sets: item.sets,
+    reps: item.reps,
+    instructions: item.instructions,
+    template_code: item.template_code,
+    time: draftTime(item),
+  })),
 });
 export default function CoachPlansPage() {
   const t = useInterfaceText();
@@ -168,8 +176,8 @@ export default function CoachPlansPage() {
       window.removeEventListener("beforeunload", before);
       document.removeEventListener("click", click, true);
     };
-  }, [dirty]);
-  function change(next: PlanContent) {
+  }, [dirty, t]);
+  function change(next: Draft) {
     setForm(next);
     setDirty(true);
     setNotice("");
@@ -206,10 +214,16 @@ export default function CoachPlansPage() {
     setError("");
     try {
       requestId.current ??= crypto.randomUUID();
+      const payload: PlanContent = {
+        ...form,
+        items: form.items.map(({ time, ...item }) => ({
+          ...item, ...planTime(time, item.sets),
+        })),
+      };
       const saved = editing
-        ? await campPlanService.update(classId, editing, form)
+        ? await campPlanService.update(classId, editing, payload)
         : await campPlanService.create(classId, {
-            ...form,
+            ...payload,
             request_id: requestId.current,
             student_public_id: studentId || null,
             supersedes_public_id: previous,
@@ -426,7 +440,7 @@ export default function CoachPlansPage() {
                 )}
                 <ol className="divide-y divide-white/20">
                   {form.items.map((item, index) => {
-                    const update = (changes: Partial<PlanItem>) =>
+                    const update = (changes: Partial<DraftItem>) =>
                       change({
                         ...form,
                         items: form.items.map((row, i) =>
@@ -463,40 +477,8 @@ export default function CoachPlansPage() {
                             onChange={(e) => update({ name: e.target.value })}
                           />
                         </label>
-                        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                          {(["sets", "reps", "duration_minutes"] as const).map(
-                            (key) => (
-                              <label key={key} className="text-sm">
-                                {t({
-                                    sets: "Sets",
-                                    reps: "Repetitions",
-                                    duration_minutes: "Planned minutes",
-                                  }[key])}
-                                <input
-                                  type="number"
-                                  className={field}
-                                  min={key === "duration_minutes" ? 0.1 : 1}
-                                  max={
-                                    key === "sets"
-                                      ? 100
-                                      : key === "reps"
-                                        ? 10000
-                                        : 1440
-                                  }
-                                  step={key === "duration_minutes" ? 0.1 : 1}
-                                  value={item[key] ?? ""}
-                                  onChange={(e) =>
-                                    update({
-                                      [key]: e.target.value
-                                        ? Number(e.target.value)
-                                        : null,
-                                    })
-                                  }
-                                />
-                              </label>
-                            ),
-                          )}
-                        </div>
+                        <PlanEnergyHint name={item.name} templateCode={item.template_code} />
+                        <PlanWorkload item={item} update={update} field={field} />
                         <label className="mt-4 block text-sm">
                           {t("Instructions")}
                           <textarea

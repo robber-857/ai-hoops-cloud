@@ -9,11 +9,13 @@ describe('daily summary interpretation', () => {
   it('does not interpret missing publications as no physical activity', () => {
     const html=renderToStaticMarkup(createElement(DailySummaryDetails,{summary:empty}));
     expect(html).toContain('does not mean you had no physical activity');
-    expect(html).not.toContain('Participation minutes');
+    expect(html).not.toContain('Participation time');
   });
   it('shows recorded totals with no invented calories', () => {
     const html=renderToStaticMarkup(createElement(DailySummaryDetails,{summary:{...empty,published_lessons:2,attended_lessons:1,absent_lessons:1,total_minutes:'12.25'}}));
-    expect(html).toContain('12.25');
+    expect(html).toContain('Participation time');
+    expect(html).toContain('12 min 15 sec');
+    expect(html).not.toContain('12.25');
     expect(html).toContain('Absent lessons');
     expect(html).toContain('did not include an energy estimate');
     expect(html).not.toContain('0 kcal');
@@ -24,7 +26,8 @@ describe('daily summary interpretation', () => {
     const html=renderToStaticMarkup(createElement(DailySummaryDetails,{summary}));
     expect(html).toContain('1. What you trained');
     expect(html).toContain('Passing practice');
-    expect(html).toContain('12.25 minutes');
+    expect(html).toContain('Passing practice · 12 min 15 sec');
+    expect(html).toContain('12 min 15 sec · Partial participation');
     expect(html).toContain('moderate intensity');
     expect(html).toContain('2. Training energy estimate');
     expect(html).toContain('≈ 75 kcal');

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, Clock3, GraduationCap } from "lucide-react";
 import { ErrorNotice } from "@/components/recipes/RecipeShared";
 import { routes } from "@/lib/routes";
+import { reportDuration } from "@/lib/reportDuration";
 import { classReportService, type ClassReport } from "@/services/classReports";
 
 const attendanceLabels: Record<ClassReport["attendance"], string> = {
@@ -93,7 +94,7 @@ export default function MyClassReports() {
                     <time dateTime={report.held_on}>{report.held_on}</time>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock3 size={15} className="shrink-0" aria-hidden="true" /> {report.total_minutes} {isChinese ? "分钟" : "min"}
+                    <Clock3 size={15} className="shrink-0" aria-hidden="true" /> {reportDuration(report.total_minutes, isChinese).short}
                   </span>
                   <span>{t("Lesson v")}{report.lesson_version}</span>
                 </div>

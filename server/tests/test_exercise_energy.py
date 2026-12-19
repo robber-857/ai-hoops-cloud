@@ -153,7 +153,9 @@ class ExerciseEnergyTests(unittest.TestCase):
 
     def test_metadata_presets_are_explicit_and_results_freeze_versions(self):
         catalog = metadata()
-        self.assertEqual(len(catalog["items"]), 9)
+        codes = {item["code"] for item in catalog["items"]}
+        self.assertTrue({"squat_jumps", "burpees", "box_jumps", "basketball_game"} <= codes)
+        self.assertEqual(len(catalog["items"]), len(codes))
         self.assertTrue(all(entry["intensities"] == ["low", "moderate", "high"] for entry in catalog["items"]))
         result = self.item()
         self.assertEqual(result["mapping_version"], catalog["mapping_version"])

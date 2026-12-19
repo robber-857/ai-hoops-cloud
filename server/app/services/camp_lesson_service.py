@@ -11,6 +11,8 @@ from app.models.class_member import ClassMember
 from app.models.user import User
 from app.schemas.camp_lesson import (
     MAX_LESSON_MINUTES,
+    minutes_as_seconds,
+    seconds_as_minutes,
     LessonContent,
     LessonRead,
     LessonsRead,
@@ -20,32 +22,64 @@ from app.schemas.camp_lesson import (
 )
 from app.services.camp_plan_service import CampPlanService
 from app.services.display_names import staff_display_name
+from app.services.exercise_energy_service import resolve_activity
+from app.services.activity_catalog import ACTIVITIES, normalize_name
 
 
 def _initial_lesson_items(plan: CampPlan) -> list[dict]:
     # Plans allow finer precision and have no total limit. Leave incompatible
     # durations for the coach to fill in instead of blocking lesson creation.
-    remaining = Decimal(MAX_LESSON_MINUTES)
+    remaining_seconds = Decimal(MAX_LESSON_MINUTES * 60)
     items = []
     for activity in plan.items:
         planned = activity.get("duration_minutes")
         actual = None
         if planned is not None:
-            minutes = Decimal(str(planned)).quantize(
-                Decimal("0.01"), rounding=ROUND_HALF_UP
-            )
-            if 0 < minutes <= remaining:
+            if activity.get("seconds_per_set"):
+                minutes = seconds_as_minutes(activity["seconds_per_set"] * (activity.get("sets") or 1))
+            else:
+                minutes = Decimal(str(planned)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+            seconds = minutes_as_seconds(minutes)
+            if 0 < seconds <= remaining_seconds:
                 actual = format(minutes.normalize(), "f")
-                remaining -= minutes
-        items.append(
-            dict(
-                item_id=str(uuid4()),
-                name=activity["name"],
-                actual_minutes=actual,
-                notes=activity.get("instructions"),
-            )
+                remaining_seconds -= seconds
+        item = dict(
+            item_id=str(uuid4()),
+            name=activity["name"],
+            actual_minutes=actual,
+            notes=activity.get("instructions"),
         )
+        items.append(resolve_activity(item, activity.get("template_code")))
     return items
+
+
+def resolve_lesson_items(items, previous, web_matches=None):
+    """Never accept a client-supplied web attribution or a stale automatic match."""
+    saved = {i["item_id"]: i for i in previous}
+    resolved = []
+    for item in items:
+        old = saved.get(item["item_id"], {})
+        same_code = item.get("activity_code") == old.get("activity_code")
+        same_name = item["name"] == old.get("name")
+        if item.get("match_type") == "off":
+            resolved.append(resolve_activity(item))
+            continue
+        if item.get("match_type") != "manual" and same_code and old.get("match_type") in ("web", "local"):
+            if not same_name:
+                item = dict(item, activity_code=None, intensity=None, match_type=None)
+            else:
+                item = dict(item, match_type=old["match_type"])
+        elif item.get("activity_code"):
+            item = dict(item, match_type="manual")
+        else:
+            item = dict(item, match_type=None)
+        item = resolve_activity(item)
+        if web_matches and not item.get("activity_code"):
+            code = web_matches.get(normalize_name(item["name"]))
+            if code in ACTIVITIES:
+                item = resolve_activity(dict(item, activity_code=code, match_type="web"))
+        resolved.append(item)
+    return resolved
 
 
 class CampLessonService:
@@ -210,9 +244,12 @@ class CampLessonService:
             )
         return self._read(row)
 
-    def update(self, user, class_id, lesson_id, payload):
+    def update(self, user, class_id, lesson_id, payload, *, web_matches=None):
         row = self._lesson(user, class_id, lesson_id, lock=True)
         original = payload.model_dump(mode="json")
+        for item in original["items"]:
+            if item["match_type"] is None:
+                item.pop("match_type")
         previous = self.db.scalar(
             select(CampLessonRevision).where(
                 CampLessonRevision.public_id == payload.request_id
@@ -241,6 +278,7 @@ class CampLessonService:
         content = payload.model_dump(
             mode="json", include=set(LessonContent.model_fields)
         )
+        content["items"] = resolve_lesson_items(content["items"], row.content["items"], web_matches)
         row.content = content
         row.held_on = payload.held_on
         row.version += 1
